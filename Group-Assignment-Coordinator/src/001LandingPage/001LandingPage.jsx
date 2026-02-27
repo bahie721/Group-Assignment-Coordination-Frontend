@@ -1,4 +1,4 @@
-import './001LandingPage.css'
+import styles from './001LandingPage.module.css'
 import { Link } from 'react-router-dom'
 
 function LandingPage(){
@@ -6,12 +6,13 @@ function LandingPage(){
 
     return(
         <>
-                <h1 id="Welcome">Welcome</h1>
-                <div id="description">Lorem ipsum dolor sit amet consectetur, adipisicing elit. Quo vel consequuntur nostrum repellat, ea non praesentium, natus ab delectus odio quod officiis, atque ad in fugiat beatae architecto? Quas, velit?</div>
+         <div className={styles.container}>
+            <h1 className={styles.welcome}>Welcome</h1>
+                <div className={styles.description}>Lorem ipsum dolor sit amet consectetur, adipisicing elit. Quo vel consequuntur nostrum repellat, ea non praesentium, natus ab delectus odio quod officiis, atque ad in fugiat beatae architecto? Quas, velit?</div>
                 <Link to="/login">
-                    <button id="CTA">Get Started</button>
+                    <button className={styles.CTA}>Get Started</button>
                 </Link>
-          
+         </div>
         </>
     );
 }
