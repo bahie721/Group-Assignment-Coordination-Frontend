@@ -1,13 +1,21 @@
 body{
     height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
+    text-align: center;
 }
 
-#container{
-    display: flex;
-    flex-direction: column;
-    text-align: center;
-    gap: 7em;
+h1{
+    font-size: 5em;
+}
+
+#description{
+    font-size: 1.25em;
+}
+
+#CTA{
+    margin: 7em;
+    font-size: 2em;
+    border-radius: 7px;
+    border: none;
+    border-style: outset;
+    padding: 0.27em 0.75em;
 }
