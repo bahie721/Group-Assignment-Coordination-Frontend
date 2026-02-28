@@ -51,8 +51,8 @@ function RegisterPage(){
         setLoading(true);
 
         const newUser = {
-            firstname: fname.trim(),
-            lastname: lname.trim(),
+            firstname: fname.trim().toUpperCase(),
+            lastname: lname.trim().toUpperCase(),
             email: email.trim().toLowerCase(),
             password:password
         };
@@ -89,7 +89,9 @@ function RegisterPage(){
                 <input type="password" value={password} placeholder="Enter password" className={styles.inp} onChange={handlePassword} required/>
                 <label className={styles.lbl}>Confirm Password:</label>
                 <input type="password" value={confirmPass} placeholder="Enter password" className={styles.inp} onChange={confirmPassword} required/>
-                <button type="submit" className={styles.submitBtn} disabled={loading}>{loading ? "Creating..." : "Create account"}</button>
+                <button type="submit" className={styles.submitBtn} disabled={loading}>
+                    {loading ? "Creating..." : "Create account"}
+                </button>
             </form>
 
             <Link to="/login" className={styles.textLink}>Already have an account?</Link>
