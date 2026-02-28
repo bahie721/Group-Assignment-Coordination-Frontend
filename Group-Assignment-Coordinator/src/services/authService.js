@@ -21,7 +21,7 @@ export const registerUser = async (userData) => {
 //LOGIN PAGE 
 
 export const checkAcc = async (loginInfo) => {
-  const response = await fetch ("http://localhost:5000/api/register", {
+  const response = await fetch ("http://localhost:5000/api/home", {
     method: "POST",
     headers: {
       "Content-Type": "application/json"
@@ -31,7 +31,7 @@ export const checkAcc = async (loginInfo) => {
 
   let data = {};
   try{
-    data = await response.json;
+    data = await response.json();
   }
   catch{
     data = {};

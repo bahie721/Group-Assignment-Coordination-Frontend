@@ -1,7 +1,7 @@
 import styles from './002LoginPage.module.css'
 import { useNavigate, Link } from 'react-router-dom'
 import React, { useState } from 'react'
-import { checkAcc } from '../services/authService'
+// import { checkAcc } from '../services/authService'
 
 function LoginPage(){
 
@@ -27,17 +27,19 @@ function LoginPage(){
     const login = async (e) => {
         e.preventDefault();
 
-        const account = {
-            email: email.trim().toLowerCase(),
-            username: username.trim().toLowerCase(),
-            password: password,
-        };
+        // const account = {
+        //     email: email.trim().toLowerCase(),
+        //     username: username.trim().toLowerCase(),
+        //     password: password,
+        // };
 
         if(loading) return;
         setLoading(true);
 
         try{
-            const { response, data } = checkAcc(account);
+            // const { response, data } = await checkAcc(account);
+            const { response, data } = { response: { ok: true }, data: { message: "fake login success" } };
+
             if(response.ok){
                 alert("Login successful!");
                 navigate("/home");
@@ -65,7 +67,7 @@ function LoginPage(){
                     <label className={styles.lbl}>Username:</label>
                     <input type="text" value={username} placeholder="Enter your username" className={styles.inp} onChange={handleUsername} required/>
                     <label className={styles.lbl}>Password:</label>
-                    <input type="password" value={password} placeholder="Enter your password" className={styles.inp} onchange={handlePassword} required/>
+                    <input type="password" value={password} placeholder="Enter your password" className={styles.inp} onChange={handlePassword} required/>
                     <button type="submit" className={styles.loginBtn}>
                         Login
                     </button>

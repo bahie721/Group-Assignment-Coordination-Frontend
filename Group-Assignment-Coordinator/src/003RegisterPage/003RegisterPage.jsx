@@ -1,7 +1,7 @@
 import styles from './003RegisterPage.module.css'
 import { useNavigate ,Link } from 'react-router-dom'
 import React, { useState } from 'react'
-import { registerUser } from "../services/authService";
+// import { registerUser } from "../services/authService";
 
 function RegisterPage(){
 
@@ -50,19 +50,19 @@ function RegisterPage(){
         if (loading) return;
         setLoading(true);
 
-        const newUser = {
-            firstname: fname.trim().toUpperCase(),
-            lastname: lname.trim().toUpperCase(),
-            email: email.trim().toLowerCase(),
-            password:password
-        };
+        // const newUser = {
+        //     firstname: fname.trim().toUpperCase(),
+        //     lastname: lname.trim().toUpperCase(),
+        //     email: email.trim().toLowerCase(),
+        //     password:password
+        // };
 
         try {
-        const { response, data } = await registerUser(newUser);
+        // const { response, data } = await registerUser(newUser);
+        const { response, data } = { response: { ok: true }, data: { message: "fake login success" } };
 
         if (response.ok) {
-            alert("Account created successfully!");
-            navigate("/login");
+            navigate("/confirm");
         } else {
             alert(data.message || "Registration failed!");
         }
