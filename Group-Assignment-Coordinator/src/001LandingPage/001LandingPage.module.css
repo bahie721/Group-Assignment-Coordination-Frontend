@@ -4,18 +4,12 @@
     border: 1px solid;
 }
 
-.welcome{
-    font-size: 3em;
-}
-
 .description{
     margin-top: 5em;
-    font-size: 1.25em;
 }
 
 .CTA{
     margin: 7em;
-    font-size: 1.5em;
     border-radius: 7px;
     border: none;
     border-style: outset;

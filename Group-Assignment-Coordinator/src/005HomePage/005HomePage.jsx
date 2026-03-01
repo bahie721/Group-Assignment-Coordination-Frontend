@@ -1,50 +1,92 @@
 import styles from './005HomePage.module.css'
 import React, { useState } from 'react'
-import { useNavigate, Link } from 'react-router-dom'
+import { Link } from 'react-router-dom'
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faCircleUser, faBars, faHouse, faPlus } from "@fortawesome/free-solid-svg-icons";
+import HomeContent from './HomeContent.jsx'
+import JoinContent from './JoinContent.jsx'
+import CreateContent from './CreateContent.jsx'
 
 
 function HomePage(){
+   
+   const [selectedPage, setPage] = useState("home");
+
+   const handleChange = (e) => {
+     setPage(e.target.value);
+   }
 
      return(
         <>
             <header className={styles.topContainer}>
-               <div className={styles.profile}>
+               <button className={styles.profile}>
                   <FontAwesomeIcon icon={faCircleUser} />
-               </div>
+               </button>
                <div className={styles.title}>
                   Group Assignment Coordination
                </div>
-               <div className={styles.setting}>
+               <button className={styles.setting}>
                   <FontAwesomeIcon icon={faBars} />
                   {/* drop down menu search and sort */}
-               </div>
+               </button>
             </header>
+
             <nav className={styles.topNav}>
-               <FontAwesomeIcon icon={faHouse} />
+               <input type="radio" name="bar" value="home" id="home" className={styles.homeIcon} checked={selectedPage === "home"} onChange={handleChange}/>
+                  <label htmlFor="home">
+                     <FontAwesomeIcon icon={faHouse} />
+                  </label> 
                {/* home icon and nothing in mind for now */}
+              
+               <input type="radio" name="bar" value="join" id="join" className={styles.joinAss} checked={selectedPage === "join"} onChange={handleChange}/>
+                  <label htmlFor="join">
+                     <FontAwesomeIcon icon={faPlus} />
+                  </label>
+                  
+            
+               <input type="radio" name="bar" value="create" id="create" className={styles.createAss} checked={selectedPage === "create"} onChange={handleChange}/>
+                  <label htmlFor="create">
+                     <FontAwesomeIcon icon={faPlus} />
+                  </label>
+               
             </nav>
 
             <main>
-               <article className={styles.card}>
-                  <section className={styles.assName}>
-                     Assignment Name:
-                     {/* assignment name in large size */}
-                  </section>
-                  <section className={styles.details}>
-                     Details:
-                     {/* assignment details including dead line, members and instructors or other info */}
-                  </section>
-               </article>
+               <div>
+                  {selectedPage === "home" && <HomeContent/>}
+                  {selectedPage === "join" && <JoinContent/>}
+                  {selectedPage === "create" && <CreateContent setPage={setPage} />}
+               </div>
             </main>
-            <div className={styles.addBtn}>
-               <div><FontAwesomeIcon icon={faPlus} /> <label className={styles.lbl}>Create a new group</label></div>
-               <div><FontAwesomeIcon icon={faPlus} /> <label className={styles.lbl}>Join a group</label></div>
-               {/* a drop down or any menu that has join and create assignment group */}
-            </div>
         </>
      );
 }
 
 export default HomePage
+
+
+
+
+
+
+
+
+//  <div><FontAwesomeIcon icon={faPlus} /> <label className={styles.lbl}>Create a new group</label></div>
+//  <div><FontAwesomeIcon icon={faPlus} /> <label className={styles.lbl}>Join a group</label></div>
+
+
+
+
+
+//  {assignment.map((ass)=> 
+//                   <article className={styles.card}>
+//                   <section className={styles.assName}>
+//                      Assignment Name: {ass}
+//                      {/* assignment name in large size */}
+//                   </section>
+//                   <section className={styles.details}>
+//                      Details:
+//                      {/* assignment details including dead line, members and instructors or other info */}
+//                   </section>
+//                </article>
+//                   )}
