@@ -1,16 +1,85 @@
 import styles from './004ConfirmationPage.module.css'
-import { Link } from 'react-router-dom'
+import React, { useState, useEffect } from 'react';
+import { fetchUsername  } from '../services/authService'
+import { createUsername } from '../services/authService'
+import { useLocation, useNavigate } from 'react-router-dom'
 
 function ConfirmationPage(){
+
+    const navigate = useNavigate();
+    const location = useLocation();
+    const userInfo = location.state;
+
+    const [username, setUsername] = useState("");
+    const [isTaken, setIsTaken] = useState(false);
+    const [allUsers, setAllUsers] = useState([]);
+
+    
+    useEffect(() => {
+        const loadUsernames = async () => {
+            const { response, data } = await fetchUsername();
+            if(response.ok){
+                setAllUsers(data);
+            }
+        };
+        loadUsernames();
+    }, []);
+
+
+    const handleChange = (e) => {
+        const value = e.target.value.trim().toLowerCase();
+        setUsername(value);
+
+        const exists = allUsers.some(
+            (user) => user.username === value
+        );
+
+        setIsTaken(exists);
+    };
+
+
+    const confirmBtn = async () => {
+        if (isTaken) {
+            alert("Username already taken!");
+            return;
+        }
+
+        if (!username) {
+            alert("Username cannot be empty");
+            return;
+        }
+
+        try {
+            // const { response, data } = await createUsername({ username });
+            const fullUser = { ...userInfo, username: username.trim().toLowerCase() };
+            const { response, data } = await createUsername(fullUser);
+
+            if (response.ok) {
+                localStorage.setItem("currentUser", JSON.stringify({
+                id: data.id,
+                username: username,
+                email: data.email
+                }));
+                alert("Account created! successfully!");
+                navigate("/home"); 
+            } 
+            else {
+                alert(data.message || "Could not create username");
+            }
+         } 
+        catch (error) {
+            alert(error.message);
+        }
+    };
+
 
     return(
         <>
             <div className={styles.container}>
-                <p>We have sent a short code through your email. Check your email and enter the code. In case there is no message in your email inbox, check your spam folder, because email sometimes does that.</p>
-                <input className={styles.inp} placeholder="Enter a code"/>
-                <Link to="/home">
-                    <button className={styles.confirmBtn}>Confirm</button>
-                </Link>
+                <p>Set up your username</p>
+                <input className={`${styles.inp} ${isTaken ? styles.error : ""}`} placeholder="Enter a username" onChange={handleChange}/>
+                {isTaken && <p style={{color:"red"}}>Username already taken</p>}
+                <button className={styles.confirmBtn} onClick={confirmBtn}>Confirm</button>
             </div>
         </>
     );

@@ -1,28 +1,48 @@
 {
   "users": [
     {
-      "firstname": "ABCD",
-      "lastname": "EFGH",
+      "firstname": "b",
+      "lastname": "h",
+      "email": "gkyekid@gmail.com",
+      "password": "123123",
+      "username": "qaqaqa",
+      "id": 1
+    },
+    {
+      "firstname": "ba",
+      "lastname": "ha",
       "email": "gkyekid@gmail.com",
       "password": "123456",
-      "id": 1
+      "username": "beyaaa",
+      "id": 2
+    },
+    {
+      "firstname": "a",
+      "lastname": "a",
+      "email": "q@w.q",
+      "password": "112233",
+      "username": "qwerty",
+      "id": 3
     }
   ],
   "groups": [
     {
-      "groupName": "first group",
-      "groupDescription": "i will be surprised if it works",
-      "id": 1
+      "groupName": "bh grp",
+      "groupDescription": "bj 1 grp",
+      "creator": "qaqaqa",
+      "id": "qaqaqa1772448466593"
     },
     {
-      "groupName": "Second Group",
-      "groupDescription": "This must be added to the home content",
-      "id": 2
+      "groupName": "seems working",
+      "groupDescription": "",
+      "creator": "beyaaa",
+      "id": "beyaaa1772448546222"
     },
     {
-      "groupName": "Third group",
-      "groupDescription": "This is 3rd group with fully functional of my page\ndeadline: 12th jan 2025\nmembers...",
-      "id": 3
+      "groupName": "3rd qwert",
+      "groupDescription": "",
+      "creator": "qwerty",
+      "id": "qwerty1772449177335"
     }
   ]
 }

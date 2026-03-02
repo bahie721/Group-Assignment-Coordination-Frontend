@@ -15,7 +15,9 @@ function HomeContent(){
                     // if (loading) return <p>Loading groups...</p>;
 
                     if(response.ok){
-                        setGroups(data);
+                        const currentUser = JSON.parse(localStorage.getItem("currentUser"));
+                        const userGroups = data.filter(group => group.creator === currentUser.username);
+                        setGroups(userGroups);
                     }
                 }
                 catch (error){

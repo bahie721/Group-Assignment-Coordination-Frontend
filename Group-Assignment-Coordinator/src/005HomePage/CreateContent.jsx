@@ -10,6 +10,13 @@ function CreateContent({ setPage }){
 
     const createGroup = async (e) => {
         e.preventDefault();
+
+        const currentUser = JSON.parse(localStorage.getItem("currentUser"));
+        if (!currentUser) {
+            alert("User not logged in!");
+            return;
+        }
+
         if(groupName === ""){
             alert("group name can not be empty!");
             return;
@@ -20,14 +27,16 @@ function CreateContent({ setPage }){
 
         const newGroup = {
             groupName: groupName,
-            groupDescription: description
+            groupDescription: description,
+            creator: currentUser.username,
+            creatorId: currentUser.id,
+            id: `${currentUser.username}${Date.now()}`
         }
 
         try{
             const { response, data } = await createNewGroup(newGroup);
             if(response.ok){
                 alert("Group was created successfully");
-                {/**?add the component in home from wherever it is  */}
                 setPage("home");
             }
             else{
@@ -50,6 +59,7 @@ function CreateContent({ setPage }){
     const handleDescription = (e) => {
         setDescription(e.target.value);
     }
+
     return (
         <>
             <h1>Create new group</h1>
