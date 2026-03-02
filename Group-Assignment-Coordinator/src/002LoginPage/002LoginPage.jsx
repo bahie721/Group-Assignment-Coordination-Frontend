@@ -1,14 +1,14 @@
 import styles from './002LoginPage.module.css'
 import { useNavigate, Link } from 'react-router-dom'
 import React, { useState } from 'react'
-// import { checkAcc } from '../services/authService'
+import { checkAcc } from '../services/authService'
 
 function LoginPage(){
 
     const navigate = useNavigate();
 
     const [email, setEmail] = useState("");
-    const [username, setUsername] = useState("");
+    // const [username, setUsername] = useState("");
     const [password, setPassword] = useState("");
     const [loading, setLoading] = useState(false);
 
@@ -16,9 +16,9 @@ function LoginPage(){
         setEmail(e.target.value);
     }
 
-    const handleUsername = (e) => {
-        setUsername(e.target.value);
-    }
+    // const handleUsername = (e) => {
+    //     setUsername(e.target.value);
+    // }
 
     const handlePassword = (e) => {
         setPassword(e.target.value);
@@ -27,18 +27,18 @@ function LoginPage(){
     const login = async (e) => {
         e.preventDefault();
 
-        // const account = {
-        //     email: email.trim().toLowerCase(),
-        //     username: username.trim().toLowerCase(),
-        //     password: password,
-        // };
+        const account = {
+            email: email.trim().toLowerCase(),
+            // username: username.trim().toLowerCase(),
+            password: password,
+        };
 
         if(loading) return;
         setLoading(true);
 
         try{
-            // const { response, data } = await checkAcc(account);
-            const { response, data } = { response: { ok: true }, data: { message: "fake login success" } };
+            const { response, data } = await checkAcc(account);
+            // const { response, data } = { response: { ok: true }, data: { message: "fake login success" } };
 
             if(response.ok){
                 alert("Login successful!");
@@ -64,8 +64,8 @@ function LoginPage(){
                 <form className={styles.formContainer} onSubmit={login}>
                     <label className={styles.lbl}>Email:</label>
                     <input type="email" value={email} placeholder="Enter your email" className={styles.inp} onChange={handleEmail} required/>
-                    <label className={styles.lbl}>Username:</label>
-                    <input type="text" value={username} placeholder="Enter your username" className={styles.inp} onChange={handleUsername} required/>
+                    {/* <label className={styles.lbl}>Username:</label>
+                    <input type="text" value={username} placeholder="Enter your username" className={styles.inp} onChange={handleUsername} required/> */}
                     <label className={styles.lbl}>Password:</label>
                     <input type="password" value={password} placeholder="Enter your password" className={styles.inp} onChange={handlePassword} required/>
                     <button type="submit" className={styles.loginBtn}>

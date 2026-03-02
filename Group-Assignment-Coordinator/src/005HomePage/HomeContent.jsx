@@ -5,14 +5,14 @@ import { fetchGroups } from '../services/authService'
 function HomeContent(){
 
     const [groups, setGroups] = useState([]);
-    const [loading, setLoading] = useState(true);
+    // const [loading, setLoading] = useState(false);
 
     useEffect(
         () => {
             const loadGroups = async () => {
                 try{
                     const { response, data } = await fetchGroups();
-                    if (loading) return <p>Loading groups...</p>;
+                    // if (loading) return <p>Loading groups...</p>;
 
                     if(response.ok){
                         setGroups(data);
@@ -21,9 +21,9 @@ function HomeContent(){
                 catch (error){
                     alert(error);
                 }
-                finally{
-                    setLoading(false);
-                }
+                // finally{
+                //     setLoading(false);
+                // }
             };
 
             loadGroups();
@@ -34,8 +34,8 @@ function HomeContent(){
             <div>
                 {groups.length === 0 ? 
                     (<h2>No groups yet</h2>) : 
-                    (groups.map((group, index) => (
-                        <GroupCard key={index} title={group.groupName} details={group.groupDescription}/>
+                    (groups.map((group) => (
+                        <GroupCard key={group.id} title={group.groupName} description={group.groupDescription}/>
                     )))}
             </div>
         </>

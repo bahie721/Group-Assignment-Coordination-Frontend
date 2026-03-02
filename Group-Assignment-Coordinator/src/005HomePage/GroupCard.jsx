@@ -1,15 +1,15 @@
 import styles from './GroupCard.module.css'
 
-function GroupCard( title, details ){
+function GroupCard({ title, description }){
 
     return (
         <>
             <div className={styles.container}>
                 <div className={styles.groupTitle}>
-                    Title here {title}
+                    {title}
                 </div>
-                <div className={styles.details}>
-                    Details here {details}
+                <div className={styles.description}>
+                    {description}
                 </div>
             </div>
         </>

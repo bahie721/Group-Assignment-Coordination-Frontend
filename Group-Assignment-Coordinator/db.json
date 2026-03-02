@@ -1,9 +1,28 @@
 {
-  "users": [],
+  "users": [
+    {
+      "firstname": "ABCD",
+      "lastname": "EFGH",
+      "email": "gkyekid@gmail.com",
+      "password": "123456",
+      "id": 1
+    }
+  ],
   "groups": [
     {
-      "groupName": "AI Project",
-      "groupDescription": "Machine Learning Assignment"
+      "groupName": "first group",
+      "groupDescription": "i will be surprised if it works",
+      "id": 1
+    },
+    {
+      "groupName": "Second Group",
+      "groupDescription": "This must be added to the home content",
+      "id": 2
+    },
+    {
+      "groupName": "Third group",
+      "groupDescription": "This is 3rd group with fully functional of my page\ndeadline: 12th jan 2025\nmembers...",
+      "id": 3
     }
   ]
 }
