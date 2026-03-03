@@ -1,6 +1,6 @@
 import styles from './005HomePage.module.css'
 import React, { useState } from 'react'
-import { Link } from 'react-router-dom'
+// import { Link } from 'react-router-dom'
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faCircleUser, faBars, faHouse, faPlus } from "@fortawesome/free-solid-svg-icons";
 import HomeContent from './HomeContent.jsx'

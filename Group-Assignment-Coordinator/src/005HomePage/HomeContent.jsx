@@ -1,8 +1,19 @@
 import GroupCard from './GroupCard.jsx'
 import React, { useState, useEffect } from 'react'
 import { fetchGroups } from '../services/authService'
+import styles from './HomeContent.module.css'
+import { useNavigate  } from 'react-router-dom'
+
 
 function HomeContent(){
+
+    const navigate = useNavigate();
+
+     const handleClick = () => {
+        navigate("/group", {
+            state: ()
+        });
+    }
 
     const [groups, setGroups] = useState([]);
     // const [loading, setLoading] = useState(false);
@@ -33,11 +44,13 @@ function HomeContent(){
 
     return(
         <>
-            <div>
+            <div className={styles.container}>
                 {groups.length === 0 ? 
                     (<h2>No groups yet</h2>) : 
                     (groups.map((group) => (
-                        <GroupCard key={group.id} title={group.groupName} description={group.groupDescription}/>
+                        <div onClick={handleClick}>
+                            <GroupCard key={group.id} title={group.groupName} description={group.groupDescription}/>
+                        </div>
                     )))}
             </div>
         </>

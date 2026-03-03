@@ -101,21 +101,53 @@ export const createUsername = async (username) => {
 
 // //fetch username
 
-// export const fetchUsername = async () => {
-//   const response = await fetch(`${BASE_URL}/username`, {
-//     method: "GET",
-//     headers: {
-//       "Content-Type": "application/json"
-//     }
-//   }
-// );
-//   const data = await response.json();
-
-//   return { response, data };
-// };
-
 export const fetchUsername = async () => {
-  const response = await fetch("http://localhost:3001/users");
+  const response = await fetch(`${BASE_URL}/users`, {
+    method: "GET",
+    headers: {
+      "Content-Type": "application/json"
+    }
+  }
+);
   const data = await response.json();
+
   return { response, data };
 };
+
+
+//assignment create
+
+export const createNewAss = async (newAssData) => {
+  const response = await fetch(`${BASE_URL}/assignments`, {
+    method: "POST",
+    headers: {
+      "Content-Type":"application/json"
+    },
+    body: JSON.stringify(newAssData)
+  });
+
+  let data={};
+  try{
+    data = await response.json();
+  }
+  catch{
+    data = {};
+  }
+
+  return { response, data };
+};
+
+//fetch assignments
+
+export const fetchAssignments = async () => {
+  const response = await fetch(`${BASE_URL}/assignments`, {
+    method: "GET",
+    headers: {
+      "Content-Type":"application/json"
+    }
+  }
+  );
+  const data = await response.json();
+
+  return { response, data };
+}

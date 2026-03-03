@@ -1,48 +1,88 @@
 {
   "users": [
     {
-      "firstname": "b",
-      "lastname": "h",
-      "email": "gkyekid@gmail.com",
-      "password": "123123",
-      "username": "qaqaqa",
+      "firstname": "a",
+      "lastname": "a",
+      "email": "a@a",
+      "password": "aaaaaa",
+      "username": "aa",
       "id": 1
     },
     {
-      "firstname": "ba",
-      "lastname": "ha",
-      "email": "gkyekid@gmail.com",
-      "password": "123456",
-      "username": "beyaaa",
+      "firstname": "b",
+      "lastname": "b",
+      "email": "b@b",
+      "password": "bbbbbb",
+      "username": "bb",
       "id": 2
     },
     {
-      "firstname": "a",
-      "lastname": "a",
-      "email": "q@w.q",
-      "password": "112233",
-      "username": "qwerty",
+      "firstname": "c",
+      "lastname": "c",
+      "email": "c@c",
+      "password": "cccccc",
+      "username": "cc",
       "id": 3
     }
   ],
   "groups": [
     {
-      "groupName": "bh grp",
-      "groupDescription": "bj 1 grp",
-      "creator": "qaqaqa",
-      "id": "qaqaqa1772448466593"
+      "groupName": "a1",
+      "groupDescription": "",
+      "creator": "aa",
+      "creatorId": 1,
+      "id": "aa1772516988888"
     },
     {
-      "groupName": "seems working",
+      "groupName": "a2",
       "groupDescription": "",
-      "creator": "beyaaa",
-      "id": "beyaaa1772448546222"
+      "creator": "aa",
+      "creatorId": 1,
+      "id": "aa1772516996452"
     },
     {
-      "groupName": "3rd qwert",
+      "groupName": "b1",
       "groupDescription": "",
-      "creator": "qwerty",
-      "id": "qwerty1772449177335"
+      "creator": "bb",
+      "creatorId": 2,
+      "id": "bb1772517047122"
+    },
+    {
+      "groupName": "b2",
+      "groupDescription": "",
+      "creator": "bb",
+      "creatorId": 2,
+      "id": "bb1772517056581"
+    },
+    {
+      "groupName": "c1",
+      "groupDescription": "",
+      "creator": "cc",
+      "creatorId": 3,
+      "id": "cc1772517103741"
+    },
+    {
+      "groupName": "c2",
+      "groupDescription": "",
+      "creator": "cc",
+      "creatorId": 3,
+      "id": "cc1772517111648"
+    }
+  ],
+  "assignments": [
+    {
+      "assignmentName": "ass 1",
+      "assignmentDescription": "",
+      "creator": "aa",
+      "creatorId": 1,
+      "id": "aa1772525515487"
+    },
+    {
+      "assignmentName": "aaass1",
+      "assignmentDescription": "",
+      "creator": "aa",
+      "creatorId": 1,
+      "id": "aa1772525596827"
     }
   ]
 }

@@ -74,7 +74,7 @@ function RegisterPage(){
         //    setLoading(false);
         //    };
         navigate("/confirm", {
-          state: { firstname: fname, lastname: lname, email, password }
+          state: { firstName: fname, lastName: lname, email, password }
         });
     };
 

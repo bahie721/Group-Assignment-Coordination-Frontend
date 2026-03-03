@@ -27,7 +27,7 @@ function LoginPage(){
     const login = async (e) => {
         e.preventDefault();
 
-        const account = {
+        const loginInfo = {
             email: email.trim().toLowerCase(),
             // username: username.trim().toLowerCase(),
             password: password,
@@ -37,16 +37,28 @@ function LoginPage(){
         setLoading(true);
 
         try{
-            const { response, data } = await checkAcc(account);
+            const { response, data } = await checkAcc(loginInfo);
             // const { response, data } = { response: { ok: true }, data: { message: "fake login success" } };
 
-            if(response.ok){
-                alert("Login successful!");
+            // if(response.ok){
+            //     alert("Login successful!");
+            //     navigate("/home");
+            // }
+
+            if (response.ok) {
+                const user = data[0];   // VERY IMPORTANT PART TO FILTER IT
+
+                localStorage.setItem("currentUser", JSON.stringify({
+                    id: user.id,
+                    username: user.username,
+                    email: user.email
+                }));
+
                 navigate("/home");
             }
 
             else{
-                alert(data.message || "Login failed! please try again.");
+                alert(data.message || "Invalid email or password.");
             }
         }
         catch(error){
