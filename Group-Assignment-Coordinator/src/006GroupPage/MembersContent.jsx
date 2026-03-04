@@ -1,4 +1,4 @@
-import styles from './MembersContent.modules.css'
+import styles from './MembersContent.module.css'
 
 function MembersContent(){
 
