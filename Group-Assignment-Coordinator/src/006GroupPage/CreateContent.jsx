@@ -1,6 +1,7 @@
 import styles from './CreateContent.module.css'
 import React, { useState } from 'react'
 import { createNewAss } from '../services/authService'
+import GroupPage from './006GroupPage.jsx'
 
 function CreateContent({ setPage }){
 
@@ -12,8 +13,14 @@ function CreateContent({ setPage }){
         e.preventDefault();
 
         const currentUser = JSON.parse(localStorage.getItem("currentUser"));
+        const currentGroup = JSON.parse(localStorage.getItem("currentGroup"));
         if (!currentUser) {
             alert("User not logged in!");
+            return;
+        }
+
+        if (!currentGroup) {
+            alert("No group selected!");
             return;
         }
 
@@ -30,12 +37,14 @@ function CreateContent({ setPage }){
             assignmentDescription: description,
             creator: currentUser.username,
             creatorId: currentUser.id,
-            id: `${currentUser.username}${Date.now()}`
+            parentGroup: currentGroup.id,
+            id: `${currentGroup.id}${Date.now()}`
         }
 
         try{
             const { response, data } = await createNewAss(newAssignemnt);
             if(response.ok){
+                
                 alert("Assignment was created successfully");
                 setPage("home");
             }

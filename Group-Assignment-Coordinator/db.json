@@ -1,88 +1,31 @@
 {
   "users": [
     {
-      "firstname": "a",
-      "lastname": "a",
+      "firstName": "a",
+      "lastName": "a",
       "email": "a@a",
       "password": "aaaaaa",
       "username": "aa",
-      "id": 1
-    },
-    {
-      "firstname": "b",
-      "lastname": "b",
-      "email": "b@b",
-      "password": "bbbbbb",
-      "username": "bb",
-      "id": 2
-    },
-    {
-      "firstname": "c",
-      "lastname": "c",
-      "email": "c@c",
-      "password": "cccccc",
-      "username": "cc",
-      "id": 3
+      "id": "aa1772635623436"
     }
   ],
   "groups": [
     {
-      "groupName": "a1",
+      "groupName": "a 1",
       "groupDescription": "",
       "creator": "aa",
-      "creatorId": 1,
-      "id": "aa1772516988888"
-    },
-    {
-      "groupName": "a2",
-      "groupDescription": "",
-      "creator": "aa",
-      "creatorId": 1,
-      "id": "aa1772516996452"
-    },
-    {
-      "groupName": "b1",
-      "groupDescription": "",
-      "creator": "bb",
-      "creatorId": 2,
-      "id": "bb1772517047122"
-    },
-    {
-      "groupName": "b2",
-      "groupDescription": "",
-      "creator": "bb",
-      "creatorId": 2,
-      "id": "bb1772517056581"
-    },
-    {
-      "groupName": "c1",
-      "groupDescription": "",
-      "creator": "cc",
-      "creatorId": 3,
-      "id": "cc1772517103741"
-    },
-    {
-      "groupName": "c2",
-      "groupDescription": "",
-      "creator": "cc",
-      "creatorId": 3,
-      "id": "cc1772517111648"
+      "creatorId": "aa1772635623436",
+      "id": "aa1772635635595"
     }
   ],
   "assignments": [
     {
-      "assignmentName": "ass 1",
-      "assignmentDescription": "",
+      "assignmentName": "ass 1 1",
+      "assignmentDescription": " ",
       "creator": "aa",
-      "creatorId": 1,
-      "id": "aa1772525515487"
-    },
-    {
-      "assignmentName": "aaass1",
-      "assignmentDescription": "",
-      "creator": "aa",
-      "creatorId": 1,
-      "id": "aa1772525596827"
+      "creatorId": "aa1772635623436",
+      "parentGroup": "aa1772635635595",
+      "id": "aa17726356355951772635649238"
     }
   ]
 }

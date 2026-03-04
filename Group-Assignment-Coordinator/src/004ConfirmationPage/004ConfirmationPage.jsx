@@ -51,7 +51,7 @@ function ConfirmationPage(){
 
         try {
             // const { response, data } = await createUsername({ username });
-            const fullUser = { ...userInfo, username: username.trim().toLowerCase() };
+            const fullUser = { ...userInfo, username: username.trim().toLowerCase(), id:`${username}${Date.now()}` };
             const { response, data } = await createUsername(fullUser);
 
             if (response.ok) {

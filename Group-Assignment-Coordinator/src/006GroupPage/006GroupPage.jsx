@@ -51,7 +51,7 @@ function GroupPage(){
             <main>
                <div>
                   {selectedPage === "home" && <HomeContent/>}
-                  {selectedPage === "createAssignment" && <CreateContent/>}
+                  {selectedPage === "createAssignment" && <CreateContent setPage={setPage}/>}
                   {selectedPage === "members" && <MembersContent setPage={setPage} />}
                </div>
             </main>
@@ -59,4 +59,4 @@ function GroupPage(){
     );
 }
 
-export default GroupPage  
+export default GroupPage

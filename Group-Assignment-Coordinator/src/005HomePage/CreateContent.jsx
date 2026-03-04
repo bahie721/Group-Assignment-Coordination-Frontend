@@ -36,6 +36,7 @@ function CreateContent({ setPage }){
         try{
             const { response, data } = await createNewGroup(newGroup);
             if(response.ok){
+              
                 alert("Group was created successfully");
                 setPage("home");
             }

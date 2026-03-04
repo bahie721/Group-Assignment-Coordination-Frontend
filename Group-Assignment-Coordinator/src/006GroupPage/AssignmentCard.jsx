@@ -1,7 +1,7 @@
 import styles from './AssignmentCard.module.css'
 import { useNavigate } from 'react-router-dom'
 
-function GroupCard({ title, description }){
+function AssignmentCard({ title, description }){
 
     const navigate = useNavigate();
 
@@ -25,4 +25,4 @@ function GroupCard({ title, description }){
     );
 }
 
-export default GroupCard
+export default AssignmentCard

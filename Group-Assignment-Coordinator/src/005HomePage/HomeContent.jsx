@@ -9,10 +9,11 @@ function HomeContent(){
 
     const navigate = useNavigate();
 
-     const handleClick = () => {
-        navigate("/group", {
-            state: ()
-        });
+     const handleClick = (group) => {
+           localStorage.setItem("currentGroup", JSON.stringify({
+                    id: group.id
+                }));
+        navigate("/group");
     }
 
     const [groups, setGroups] = useState([]);
@@ -48,8 +49,8 @@ function HomeContent(){
                 {groups.length === 0 ? 
                     (<h2>No groups yet</h2>) : 
                     (groups.map((group) => (
-                        <div onClick={handleClick}>
-                            <GroupCard key={group.id} title={group.groupName} description={group.groupDescription}/>
+                        <div key={group.id} onClick={() => handleClick(group)}>
+                            <GroupCard title={group.groupName} description={group.groupDescription}/>
                         </div>
                     )))}
             </div>
