@@ -28,7 +28,7 @@ function HomeContent(){
 
                     if(response.ok){
                         const currentUser = JSON.parse(localStorage.getItem("currentUser"));
-                        const userGroups = data.filter(group => group.creator === currentUser.username);
+                        const userGroups = data.filter(group => group.members.includes(currentUser.id));
                         setGroups(userGroups);
                     }
                 }

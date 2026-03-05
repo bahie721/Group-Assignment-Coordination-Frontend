@@ -1,45 +1,58 @@
 import styles from './012AddTaskPage.module.css'
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faCircleUser, faBars, faHouse, faPlus } from "@fortawesome/free-solid-svg-icons";
+import MembersPage from '../006GroupPage/MembersContent.jsx'
+import React, { useState } from 'react'
+import Home from './HomeContent.jsx'
+import AssignTask from './CreateTask.jsx'
 
 function AddTaskPage(){
 
+   const [selectedPage, setPage] = useState("home");
 
-     return(
-        <>
-            <header className={styles.topContainer}>
-                           <button className={styles.profile}>
-                              <FontAwesomeIcon icon={faCircleUser} />
-                           </button>
-                           <div className={styles.title}>
-                              Group Assignment Coordination
-                           </div>
-                           <button className={styles.setting}>
-                              <FontAwesomeIcon icon={faBars} />
-                              {/* drop down menu search and sort */}
-                           </button>
-            </header>
+   const handleChange = (e) => {
+      setPage(e.target.value);
+   }
 
-            <nav className={styles.topNav}>
-                           <input type="radio" name="bar" value="home" id="home" className={styles.homeIcon}/>
-                              <label htmlFor="home">
-                                 <FontAwesomeIcon icon={faHouse} />
-                              </label> 
-                           {/* home icon and nothing in mind for now */}
-                          
-                           <input type="radio" name="bar" value="createAssignment" id="createAssignment" className={styles.createAssignment} />
-                              <label htmlFor="createAssignment">
-                                 <FontAwesomeIcon icon={faPlus} />
-                              </label>
-                            <input type="radio" name="bar" value="members" id="members" className={styles.homeIcon}/>
-                              <label htmlFor="members">
-                                 <FontAwesomeIcon icon={faCircleUser} />
-                              </label>
-            </nav>
-        </>
-    );
+   return (
+      <>
+          <header className={styles.topContainer}>
+               <button className={styles.profile}>Profile
+                  <FontAwesomeIcon icon={faCircleUser} />
+               </button>
+               <div className={styles.title}>
+                  Group Assignment Coordination
+               </div>
+               <button className={styles.setting}>
+                  <FontAwesomeIcon icon={faBars} />
+                  {/* drop down menu search and sort */}
+               </button>
+         </header>
+         
+         <nav className={styles.topNav}>
+            <input type="radio" name="bar" value="home" id="home" className={styles.homeIcon} checked={selectedPage === "home"} onChange={handleChange}/>
+               <label htmlFor="home">Tasks list
+                  <FontAwesomeIcon icon={faHouse} />
+               </label> 
+            {/* home icon and nothing in mind for now */}
 
+            <input type="radio" name="bar" value="assignTask" id="assignTask" className={styles.createAssignment} checked={selectedPage === "assignTask"} onChange={handleChange}/>
+               <label htmlFor="assignTask">Create new task
+                  <FontAwesomeIcon icon={faPlus} />
+               </label>
+             <input type="radio" name="bar" value="members" id="members" className={styles.homeIcon} checked={selectedPage === "members"} onChange={handleChange}/>
+               <label htmlFor="members">Members
+                  <FontAwesomeIcon icon={faCircleUser} />
+               </label>
+         </nav>
 
+         <main className={styles.mainContainer}>
+            {selectedPage === "home" && <Home />}
+            {selectedPage === "assignTask" && <AssignTask setPage={setPage}/>}
+            {selectedPage === "members" && <MembersPage setPage={setPage}/>}
+         </main>
+      </>
+   );
 }
 
 export default AddTaskPage

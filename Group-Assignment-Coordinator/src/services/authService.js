@@ -151,3 +151,27 @@ export const fetchAssignments = async () => {
 
   return { response, data };
 }
+
+
+// join group
+export const joinGroup = async (groupId, members) => {
+  const response = await fetch(`${BASE_URL}/groups/${groupId}`, {
+    method: "PATCH",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({ members })
+  });
+
+  const data = await response.json();
+  return { response, data };
+};
+
+
+export const fetchUsers = async () => {
+    const response = await fetch(`${BASE_URL}/users`);
+
+    const data = await response.json();
+
+    return { response, data };
+};

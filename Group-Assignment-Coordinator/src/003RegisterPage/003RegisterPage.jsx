@@ -80,8 +80,9 @@ function RegisterPage(){
 
      return(
         <>
-            <h1 className={styles.welcome}>Create new account</h1>
+            
             <form className={styles.container} onSubmit={addPerson}>
+                <h1 className={styles.welcome}>Create new account</h1>
                 <label className={styles.lbl}>First name:</label>
                 <input type="text" value={fname} placeholder='Enter first name' className={styles.inp} onChange={handleFname} required/>
                 <label className={styles.lbl}>Last name:</label>

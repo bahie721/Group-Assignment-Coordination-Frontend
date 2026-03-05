@@ -33,19 +33,19 @@ function HomePage(){
 
             <nav className={styles.topNav}>
                <input type="radio" name="bar" value="home" id="home" className={styles.homeIcon} checked={selectedPage === "home"} onChange={handleChange}/>
-                  <label htmlFor="home">
+                  <label htmlFor="home"> Home
                      <FontAwesomeIcon icon={faHouse} />
                   </label> 
                {/* home icon and nothing in mind for now */}
               
                <input type="radio" name="bar" value="join" id="join" className={styles.joinAss} checked={selectedPage === "join"} onChange={handleChange}/>
-                  <label htmlFor="join">
+                  <label htmlFor="join">Join group
                      <FontAwesomeIcon icon={faPlus} />
                   </label>
                   
             
                <input type="radio" name="bar" value="create" id="create" className={styles.createAss} checked={selectedPage === "create"} onChange={handleChange}/>
-                  <label htmlFor="create">
+                  <label htmlFor="create">Create new group
                      <FontAwesomeIcon icon={faPlus} />
                   </label>
                
@@ -54,7 +54,7 @@ function HomePage(){
             <main>
                <div>
                   {selectedPage === "home" && <HomeContent/>}
-                  {selectedPage === "join" && <JoinContent/>}
+                  {selectedPage === "join" && <JoinContent setPage={setPage}/>}
                   {selectedPage === "create" && <CreateContent setPage={setPage} />}
                </div>
             </main>

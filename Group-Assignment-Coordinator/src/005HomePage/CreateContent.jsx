@@ -6,6 +6,7 @@ function CreateContent({ setPage }){
 
         const [groupName, setName] = useState("");
         const [description, setDescription] = useState("");
+        // const [member, setMember] = useState("");
         const [loading, setLoading] = useState(false);
 
     const createGroup = async (e) => {
@@ -25,12 +26,15 @@ function CreateContent({ setPage }){
         if(loading) return;
         setLoading(true);
 
+        // setMember();
+
         const newGroup = {
             groupName: groupName,
             groupDescription: description,
             creator: currentUser.username,
             creatorId: currentUser.id,
-            id: `${currentUser.username}${Date.now()}`
+            id: `${currentUser.username}${Date.now()}`,
+            members: [currentUser.id]
         }
 
         try{

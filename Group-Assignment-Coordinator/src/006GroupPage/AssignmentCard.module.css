@@ -8,6 +8,7 @@
     margin: 1em;
     height: 12rem;
     border-radius: 7px;
+    overflow: hidden;
 }
 
 .groupTitle{

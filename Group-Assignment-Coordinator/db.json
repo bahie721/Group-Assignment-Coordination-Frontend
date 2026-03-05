@@ -6,7 +6,15 @@
       "email": "a@a",
       "password": "aaaaaa",
       "username": "aa",
-      "id": "aa1772635623436"
+      "id": "aa1772736397178"
+    },
+    {
+      "firstName": "b",
+      "lastName": "b",
+      "email": "b@b",
+      "password": "bbbbbb",
+      "username": "bb",
+      "id": "bb1772736544456"
     }
   ],
   "groups": [
@@ -14,18 +22,75 @@
       "groupName": "a 1",
       "groupDescription": "",
       "creator": "aa",
-      "creatorId": "aa1772635623436",
-      "id": "aa1772635635595"
+      "creatorId": "aa1772736397178",
+      "id": "aa1772736406993",
+      "members": [
+        "aa1772736397178",
+        "bb1772736544456"
+      ]
+    },
+    {
+      "groupName": "a 2",
+      "groupDescription": "",
+      "creator": "aa",
+      "creatorId": "aa1772736397178",
+      "id": "aa1772736414787",
+      "members": [
+        "aa1772736397178"
+      ]
+    },
+    {
+      "groupName": "a 3",
+      "groupDescription": "",
+      "creator": "aa",
+      "creatorId": "aa1772736397178",
+      "id": "aa1772736422313",
+      "members": [
+        "aa1772736397178",
+        "bb1772736544456"
+      ]
     }
   ],
   "assignments": [
     {
-      "assignmentName": "ass 1 1",
-      "assignmentDescription": " ",
+      "assignmentName": "a 1 1",
+      "assignmentDescription": "",
       "creator": "aa",
-      "creatorId": "aa1772635623436",
-      "parentGroup": "aa1772635635595",
-      "id": "aa17726356355951772635649238"
+      "creatorId": "aa1772736397178",
+      "parentGroup": "aa1772736406993",
+      "id": "aa17727364069931772736434696"
+    },
+    {
+      "assignmentName": "a 1 2",
+      "assignmentDescription": "",
+      "creator": "aa",
+      "creatorId": "aa1772736397178",
+      "parentGroup": "aa1772736406993",
+      "id": "aa17727364069931772736445146"
+    },
+    {
+      "assignmentName": "a 2 1",
+      "assignmentDescription": "",
+      "creator": "aa",
+      "creatorId": "aa1772736397178",
+      "parentGroup": "aa1772736414787",
+      "id": "aa17727364147871772736489072"
+    },
+    {
+      "assignmentName": "a 2 2",
+      "assignmentDescription": "",
+      "creator": "aa",
+      "creatorId": "aa1772736397178",
+      "parentGroup": "aa1772736414787",
+      "id": "aa17727364147871772736497901"
+    },
+    {
+      "assignmentName": "a 3 1 by b",
+      "assignmentDescription": "",
+      "creator": "bb",
+      "creatorId": "bb1772736544456",
+      "parentGroup": "aa1772736422313",
+      "id": "aa17727364223131772736658179"
     }
   ]
 }

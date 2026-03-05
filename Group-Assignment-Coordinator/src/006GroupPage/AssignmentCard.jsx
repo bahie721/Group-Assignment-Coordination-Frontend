@@ -13,11 +13,11 @@ function AssignmentCard({ title, description }){
         <>
             <div className={styles.container} onClick={handleClick}>
                 <div className={styles.groupTitle}>
-                    Assignmnet name{title.toUpperCase()}
+                    {title.toUpperCase()}
                 </div>
                 <div className={styles.description}>
                     <pre>
-                       details: {description}
+                       {description}
                     </pre>
                 </div>
             </div>

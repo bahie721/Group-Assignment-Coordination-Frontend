@@ -1,11 +1,63 @@
 import styles from './MembersContent.module.css'
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faPlus } from "@fortawesome/free-solid-svg-icons"
+import URLPage from './URLPage.jsx'
+import React, { useState, useEffect } from 'react'
+import MemberCard from './MemberCard.jsx'
+import { fetchGroups, fetchUsers } from '../services/authService'
 
 function MembersContent(){
 
+    const [toggleURL, setToggle] = useState(false);
+    const [members, setMembers] = useState([]);
+    const [allUsers, setAllUsers] = useState([]);
+    
+
+    const addIcon = () => {
+        setToggle(!toggleURL);
+    }
+
+    useEffect(() => {
+        const loadData = async () => {
+            try {
+                const { response: groupRes, data: groups } = await fetchGroups();
+                const { response: userRes, data: users } = await fetchUsers();
+
+                if(groupRes.ok && userRes.ok){
+
+                    const currentGroup = JSON.parse(localStorage.getItem("currentGroup"));
+
+                   const group = groups.find(g => g.id === currentGroup.id);
+
+                    if(group){
+                        setMembers(group.members || []);
+                    }
+                }
+                setAllUsers(users);
+            } 
+            catch(error){
+                console.error(error);
+            }
+        };
+
+        loadData();
+    }, []);
+    
+
     return (
         <>
-            <div className={styles.memberIcon}>
-                <label className={styles.name}>Name</label>
+            <div className={styles.container}>
+                {members.map(id => {
+                    const user = allUsers.find(u => u.id === id);
+
+                    if(!user) return null;
+
+                    return <MemberCard key={id} user={user}/>
+                })}
+            </div>
+            <div className={styles.urlbox}>
+                <FontAwesomeIcon icon={faPlus} className={styles.addMember} onClick={addIcon}/>
+                { toggleURL && <URLPage className={styles.urlbox}/> }
             </div>
         </>
     );

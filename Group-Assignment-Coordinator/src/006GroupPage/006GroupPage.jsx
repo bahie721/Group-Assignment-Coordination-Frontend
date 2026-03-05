@@ -19,7 +19,7 @@ function GroupPage(){
     return(
         <>
             <header className={styles.topContainer}>
-                           <button className={styles.profile}>
+                           <button className={styles.profile}>Profile
                               <FontAwesomeIcon icon={faCircleUser} />
                            </button>
                            <div className={styles.title}>
@@ -33,17 +33,17 @@ function GroupPage(){
 
             <nav className={styles.topNav}>
                            <input type="radio" name="bar" value="home" id="home" className={styles.homeIcon} checked={selectedPage === "home"} onChange={handleChange}/>
-                              <label htmlFor="home">
+                              <label htmlFor="home">Assignments list
                                  <FontAwesomeIcon icon={faHouse} />
                               </label> 
                            {/* home icon and nothing in mind for now */}
                           
                            <input type="radio" name="bar" value="createAssignment" id="createAssignment" className={styles.createAssignment} checked={selectedPage === "createAssignment"} onChange={handleChange}/>
-                              <label htmlFor="createAssignment">
+                              <label htmlFor="createAssignment">Create new assignment
                                  <FontAwesomeIcon icon={faPlus} />
                               </label>
                             <input type="radio" name="bar" value="members" id="members" className={styles.homeIcon} checked={selectedPage === "members"} onChange={handleChange}/>
-                              <label htmlFor="members">
+                              <label htmlFor="members">Members
                                  <FontAwesomeIcon icon={faCircleUser} />
                               </label>
             </nav>

@@ -31,7 +31,7 @@ function HomeContent(){
                         const currentUser = JSON.parse(localStorage.getItem("currentUser"));
                         const currentGroup = JSON.parse(localStorage.getItem("currentGroup"));
                         if (!currentUser || !currentGroup) return;
-                        const userAssignments = data.filter(assignment => assignment.creatorId === currentUser.id && assignment.parentGroup === currentGroup.id);
+                        const userAssignments = data.filter(assignment => assignment.parentGroup === currentGroup.id);
                         setGroups(userAssignments);
                     }
                 }
