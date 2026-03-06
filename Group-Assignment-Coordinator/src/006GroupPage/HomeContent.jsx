@@ -11,7 +11,8 @@ function HomeContent(){
     const handleClick = (assignment) => {
         localStorage.setItem("currentAssignment", JSON.stringify({
             assignmentName: assignment.assignmentName,
-            assignmentDescription: assignment.assignmentDescription
+            assignmentDescription: assignment.assignmentDescription,
+            id: assignment.id
         }));
 
         navigate("/addTask");

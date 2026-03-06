@@ -175,3 +175,11 @@ export const fetchUsers = async () => {
 
     return { response, data };
 };
+
+// export const fetchMembers = async (currentGroupId) => {
+//   const response = await fetch(`${BASE_URL}/groups/${currentGroupId}`);
+
+//   const data = await response.json();
+
+//   return { response, data };
+// }
