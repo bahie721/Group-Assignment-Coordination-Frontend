@@ -2,95 +2,51 @@
   "users": [
     {
       "firstName": "a",
-      "lastName": "a",
-      "email": "a@a",
+      "lastName": "z",
+      "email": "a@z",
       "password": "aaaaaa",
-      "username": "aa",
-      "id": "aa1772736397178"
+      "username": "aazz",
+      "id": "aazz1772893011471"
     },
     {
       "firstName": "b",
-      "lastName": "b",
-      "email": "b@b",
+      "lastName": "y",
+      "email": "b@y",
       "password": "bbbbbb",
-      "username": "bb",
-      "id": "bb1772736544456"
+      "username": "by",
+      "id": "by1772893096011"
     }
   ],
   "groups": [
     {
-      "groupName": "a 1",
+      "groupName": "a 1 g",
       "groupDescription": "",
-      "creator": "aa",
-      "creatorId": "aa1772736397178",
-      "id": "aa1772736406993",
+      "creator": "aazz",
+      "creatorId": "aazz1772893011471",
+      "id": "aazz1772893024937",
       "members": [
-        "aa1772736397178",
-        "bb1772736544456"
-      ]
-    },
-    {
-      "groupName": "a 2",
-      "groupDescription": "",
-      "creator": "aa",
-      "creatorId": "aa1772736397178",
-      "id": "aa1772736414787",
-      "members": [
-        "aa1772736397178"
-      ]
-    },
-    {
-      "groupName": "a 3",
-      "groupDescription": "",
-      "creator": "aa",
-      "creatorId": "aa1772736397178",
-      "id": "aa1772736422313",
-      "members": [
-        "aa1772736397178",
-        "bb1772736544456"
+        "aazz1772893011471",
+        "by1772893096011"
       ]
     }
   ],
   "assignments": [
     {
-      "assignmentName": "a 1 1",
+      "assignmentName": "a 1 g 1 a",
       "assignmentDescription": "",
-      "creator": "aa",
-      "creatorId": "aa1772736397178",
-      "parentGroup": "aa1772736406993",
-      "id": "aa17727364069931772736434696"
+      "creator": "aazz",
+      "creatorId": "aazz1772893011471",
+      "parentGroup": "aazz1772893024937",
+      "id": "aazz17728930249371772893041855"
     },
     {
-      "assignmentName": "a 1 2",
+      "assignmentName": "b 1 g 2 a",
       "assignmentDescription": "",
-      "creator": "aa",
-      "creatorId": "aa1772736397178",
-      "parentGroup": "aa1772736406993",
-      "id": "aa17727364069931772736445146"
-    },
-    {
-      "assignmentName": "a 2 1",
-      "assignmentDescription": "",
-      "creator": "aa",
-      "creatorId": "aa1772736397178",
-      "parentGroup": "aa1772736414787",
-      "id": "aa17727364147871772736489072"
-    },
-    {
-      "assignmentName": "a 2 2",
-      "assignmentDescription": "",
-      "creator": "aa",
-      "creatorId": "aa1772736397178",
-      "parentGroup": "aa1772736414787",
-      "id": "aa17727364147871772736497901"
-    },
-    {
-      "assignmentName": "a 3 1 by b",
-      "assignmentDescription": "",
-      "creator": "bb",
-      "creatorId": "bb1772736544456",
-      "parentGroup": "aa1772736422313",
-      "id": "aa17727364223131772736658179"
+      "creator": "by",
+      "creatorId": "by1772893096011",
+      "parentGroup": "aazz1772893024937",
+      "id": "aazz17728930249371772893124347"
     }
-  ]
+  ],
+  "tasks": []
 }

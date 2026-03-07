@@ -12,7 +12,8 @@ function HomeContent(){
         localStorage.setItem("currentAssignment", JSON.stringify({
             assignmentName: assignment.assignmentName,
             assignmentDescription: assignment.assignmentDescription,
-            id: assignment.id
+            id: assignment.id,
+            parentGroup: assignment.parentGroup
         }));
 
         navigate("/addTask");

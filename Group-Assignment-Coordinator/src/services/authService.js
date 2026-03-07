@@ -176,6 +176,28 @@ export const fetchUsers = async () => {
     return { response, data };
 };
 
+//create new task
+
+export const createNewTask = async (taskDetails) => {
+  const response = await fetch(`${BASE_URL}/tasks`, {
+    method:"POST",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify(taskDetails)
+  });
+  let data = {};
+  try{
+    data = await response.json();
+  }
+  catch{
+    data = {};
+  }
+
+ return { response, data} ;
+}
+
+
 // export const fetchMembers = async (currentGroupId) => {
 //   const response = await fetch(`${BASE_URL}/groups/${currentGroupId}`);
 
