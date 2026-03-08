@@ -48,5 +48,22 @@
       "id": "aazz17728930249371772893124347"
     }
   ],
-  "tasks": []
+  "tasks": [
+    {
+      "taskName": "task 1 by a z",
+      "taskDescription": "first task",
+      "responsibleMember": "aazz1772893011471",
+      "deadLine": "2026-03-12",
+      "parentAssignment": "aazz17728930249371772893041855",
+      "id": "aazz177289302493717728930418551772974974470"
+    },
+    {
+      "taskName": "second task",
+      "taskDescription": "second task",
+      "responsibleMember": "by1772893096011",
+      "deadLine": "2026-03-16",
+      "parentAssignment": "aazz17728930249371772893041855",
+      "id": "aazz177289302493717728930418551772975007989"
+    }
+  ]
 }

@@ -12,6 +12,7 @@ import CreateAssignmentPage from './010CreateAssignmentPage/010CreateAssignmentP
 import AssignmentPage from './011AssignmentPage/011AssignmentPage.jsx'
 import AddTaskPage from './012AddTaskPage/012AddTaskPage.jsx'
 import CreateJoin from './013CreateJoin/013CreateJoin.jsx'
+import TaskDetail from './012AddTaskPage/TaskDetail.jsx'
 
 function App() {
 
@@ -31,6 +32,7 @@ function App() {
         <Route path="/asiignment" element={<AssignmentPage/>}/>
         <Route path="/addTask" element={<AddTaskPage/>}/>
         <Route path="/createjoin" element={<CreateJoin/>}/>
+        <Route path="/taskDetail" element={<TaskDetail/>}/>
       </Routes>
     </>
   );

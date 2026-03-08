@@ -205,3 +205,21 @@ export const createNewTask = async (taskDetails) => {
 
 //   return { response, data };
 // }
+
+export const fetchTasks = async () => {
+  const response = await fetch(`${BASE_URL}/tasks`, {
+    method: "GET",
+    headers: {
+      "Content-Type": "application/json"
+    }
+  });
+  let data = {};
+  try{
+    data = await response.json();
+  }
+  catch{
+    data = {};
+  }
+
+  return { response, data };
+}

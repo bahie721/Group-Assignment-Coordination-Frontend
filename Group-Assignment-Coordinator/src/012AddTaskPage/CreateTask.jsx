@@ -29,12 +29,12 @@ function CreateTask({ setPage }){
 
             try{
                 const { response: groupsResponse, data: groupsData } = await fetchGroups();
-                if(!groupsResponse) return;
+                if(!groupsResponse.ok) return;
 
                 const curGroup = groupsData.find(g => g.id === currentGroup.id);
                 
                 const { response: usersResponse, data: usersData } = await fetchUsers();
-                if(!usersResponse) return;
+                if(!usersResponse.ok) return;
 
                 const groupMembers = usersData.filter(u => curGroup.members.includes(u.id));
 
@@ -53,7 +53,7 @@ function CreateTask({ setPage }){
         const newTask = {
             ...taskDetail,
             parentAssignment: currentAssignment.id,
-            id: `${currentAssignment.id}.${Date.now()}`
+            id: `${currentAssignment.id}${Date.now()}`
         }
         
         try{

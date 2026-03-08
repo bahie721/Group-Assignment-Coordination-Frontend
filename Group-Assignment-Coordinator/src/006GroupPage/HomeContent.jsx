@@ -54,7 +54,7 @@ function HomeContent(){
                 {assignments.length === 0 ? 
                     (<h2>No assignment yet</h2>) : 
                     (assignments.map((assignment) => (
-                        <div key={assignment.id} onClick={(assignment) => handleClick(assignment)}>
+                        <div key={assignment.id} onClick={() => handleClick(assignment)}>
                             <AssignmentCard title={assignment.assignmentName} description={assignment.assignmentDescription}/>
                         </div>
                     )))}
