@@ -8,7 +8,10 @@ function ConfirmationPage(){
 
     const navigate = useNavigate();
     const location = useLocation();
-    const userInfo = location.state;
+    const userInfo = location.state || {};
+
+    const sym = ["!", "@", "#", "$", "%", "^", "&", "*", "(", ")", "-", "+", "=", ";", ":", "'", "~", "[", "]", "{", "}", "|", "\"", 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, "0", "1", "2", "3", "4", "5", "6", "7", "8", "9"];
+    const chars = ["!", "@", "#", "$", "%", "^", "&", "*", "(", ")", "-", "+", "=", ";", ":", "'", "~", "[", "]", "{", "}", "|", "\""];
 
     const [username, setUsername] = useState("");
     const [isTaken, setIsTaken] = useState(false);
@@ -30,9 +33,7 @@ function ConfirmationPage(){
         const value = e.target.value.trim().toLowerCase();
         setUsername(value);
 
-        const exists = allUsers.some(
-            (user) => user.username === value
-        );
+        const exists = allUsers.some((user) => user.username === value);
 
         setIsTaken(exists);
     };
@@ -48,6 +49,38 @@ function ConfirmationPage(){
             alert("Username cannot be empty");
             return;
         }
+
+        const isValid = sym.some(s => username[0] === s);
+
+        if(isValid){
+            alert("The first character can not be number or symbol");
+            return;
+        }
+
+        // if (!/^[a-z]/.test(username)) {
+        //     alert("Username must start with a letter");
+        //     return;
+        // }
+
+        const hasIt = chars.some(c => username.includes(c));
+
+        if(hasIt){
+            alert("Username can not contain special characters, use only numbers (0-9) and small letters (a-z)");
+            return;
+        }
+
+        // if (!/^[a-z]/.test(username)) {
+        //     alert("Username must start with a letter");
+        //     return;
+        // }
+
+
+        if(username.length < 5){
+           alert("Username must be at least 5 character!");
+           return;
+        }
+        
+       
 
         try {
             // const { response, data } = await createUsername({ username });
@@ -77,7 +110,7 @@ function ConfirmationPage(){
         <>
             <div className={styles.container}>
                 <p>Set up your username</p>
-                <input className={`${styles.inp} ${isTaken ? styles.error : ""}`} placeholder="Enter a username" onChange={handleChange}/>
+                <input value={username} className={`${styles.inp} ${isTaken ? styles.error : ""}`} placeholder="Enter a username" onChange={handleChange}/>
                 {isTaken && <p style={{color:"red"}}>Username already taken</p>}
                 <button className={styles.confirmBtn} onClick={confirmBtn}>Confirm</button>
             </div>

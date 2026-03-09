@@ -5,7 +5,7 @@ import RegisterPage from './003RegisterPage/003RegisterPage.jsx'
 import ConfirmationPage from './004ConfirmationPage/004ConfirmationPage.jsx'
 import HomePage from './005HomePage/005HomePage.jsx'
 import GroupPage from './006GroupPage/006GroupPage.jsx'
-import CreateGroupPage from './007CreateGroupPage/007CreateGroupPage.jsx'
+import ProfileEdit from './007ProfileEdit/007ProfileEdit.jsx'
 import AddPage from './008AddPage/008AddPage.jsx'
 import JoinGroupPage from './009JoinGroupPage/009JoinGroupPage.jsx'
 import CreateAssignmentPage from './010CreateAssignmentPage/010CreateAssignmentPage.jsx'
@@ -25,7 +25,7 @@ function App() {
         <Route path="/confirm" element={<ConfirmationPage/>}/>
         <Route path="/home" element={<HomePage/>}/>
         <Route path="/group" element={<GroupPage/>}/>
-        <Route path="/createGroup" element={<CreateGroupPage/>}/>
+        <Route path="/profileEdit" element={<ProfileEdit/>}/>
         <Route path="/addPage" element={<AddPage/>}/>
         <Route path="/join" element={<JoinGroupPage/>}/>
         <Route path="/createAssignment" element={<CreateAssignmentPage/>}/>

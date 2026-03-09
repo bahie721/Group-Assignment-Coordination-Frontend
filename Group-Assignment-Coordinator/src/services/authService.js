@@ -223,3 +223,24 @@ export const fetchTasks = async () => {
 
   return { response, data };
 }
+
+//edit profile 
+
+export const editProfile = async (userId, userInfo) => {
+  const response = await fetch(`${BASE_URL}/users/${userId}`, {
+    method: "PATCH",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify(userInfo)
+  });
+  let data = {};
+  try{
+    data = await response.json();
+  }
+  catch{
+    data = {};
+  }
+
+  return { response, data };
+};

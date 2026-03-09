@@ -1,69 +1,61 @@
 {
   "users": [
     {
-      "firstName": "a",
-      "lastName": "z",
-      "email": "a@z",
-      "password": "aaaaaa",
-      "username": "aazz",
-      "id": "aazz1772893011471"
+      "firstName": "bah",
+      "lastName": "hag",
+      "email": "b@h",
+      "password": "222222",
+      "username": "bahhag",
+      "id": "bahhag1773040525929"
     },
     {
-      "firstName": "b",
-      "lastName": "y",
-      "email": "b@y",
-      "password": "bbbbbb",
-      "username": "by",
-      "id": "by1772893096011"
+      "firstName": "reh",
+      "lastName": "wel",
+      "email": "r@w",
+      "password": "111111",
+      "username": "rehwel",
+      "id": "rehwel1773040632165"
     }
   ],
   "groups": [
     {
-      "groupName": "a 1 g",
+      "groupName": "bahi g 1",
       "groupDescription": "",
-      "creator": "aazz",
-      "creatorId": "aazz1772893011471",
-      "id": "aazz1772893024937",
+      "creator": "bahhag",
+      "creatorId": "bahhag1773040525929",
+      "id": "bahhag1773040564452",
       "members": [
-        "aazz1772893011471",
-        "by1772893096011"
+        "bahhag1773040525929",
+        "rehwel1773040632165"
       ]
     }
   ],
   "assignments": [
     {
-      "assignmentName": "a 1 g 1 a",
+      "assignmentName": "bah g 1 ass 1",
       "assignmentDescription": "",
-      "creator": "aazz",
-      "creatorId": "aazz1772893011471",
-      "parentGroup": "aazz1772893024937",
-      "id": "aazz17728930249371772893041855"
+      "creator": "bahhag",
+      "creatorId": "bahhag1773040525929",
+      "parentGroup": "bahhag1773040564452",
+      "id": "bahhag17730405644521773040577632"
     },
     {
-      "assignmentName": "b 1 g 2 a",
+      "assignmentName": "rehob g1 ass 2",
       "assignmentDescription": "",
-      "creator": "by",
-      "creatorId": "by1772893096011",
-      "parentGroup": "aazz1772893024937",
-      "id": "aazz17728930249371772893124347"
+      "creator": "rehwel",
+      "creatorId": "rehwel1773040632165",
+      "parentGroup": "bahhag1773040564452",
+      "id": "bahhag17730405644521773040665580"
     }
   ],
   "tasks": [
     {
-      "taskName": "task 1 by a z",
-      "taskDescription": "first task",
-      "responsibleMember": "aazz1772893011471",
+      "taskName": "bahi g 1 a 1 task 1 by rehob",
+      "taskDescription": "",
+      "responsibleMember": "bahhag1773040525929",
       "deadLine": "2026-03-12",
-      "parentAssignment": "aazz17728930249371772893041855",
-      "id": "aazz177289302493717728930418551772974974470"
-    },
-    {
-      "taskName": "second task",
-      "taskDescription": "second task",
-      "responsibleMember": "by1772893096011",
-      "deadLine": "2026-03-16",
-      "parentAssignment": "aazz17728930249371772893041855",
-      "id": "aazz177289302493717728930418551772975007989"
+      "parentAssignment": "bahhag17730405644521773040577632",
+      "id": "bahhag177304056445217730405776321773040706104"
     }
   ]
 }
