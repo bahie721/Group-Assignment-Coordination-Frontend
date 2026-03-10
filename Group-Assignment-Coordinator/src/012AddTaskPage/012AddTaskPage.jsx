@@ -2,13 +2,43 @@ import styles from './012AddTaskPage.module.css'
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faCircleUser, faBars, faHouse, faPlus } from "@fortawesome/free-solid-svg-icons";
 import MembersPage from '../006GroupPage/MembersContent.jsx'
-import React, { useState } from 'react'
+import React, { useState, useEffect } from 'react'
 import Home from './HomeContent.jsx'
 import AssignTask from './CreateTask.jsx'
+import { fetchGroups } from '../services/authService.js';
 
 function AddTaskPage(){
 
    const [selectedPage, setPage] = useState("home");
+   const [isOwner, setOwner] = useState(false);
+
+   useEffect(() => {
+           const loadData = async () => {
+               try {
+                   const { response: groupRes, data: groups } = await fetchGroups();
+                     
+                   if(groupRes.ok){
+                       const currentUser = JSON.parse(localStorage.getItem("currentUser"));
+
+                       const currentGroup = JSON.parse(localStorage.getItem("currentGroup"));
+   
+                      const group = groups.find(g => g.id === currentGroup.id);
+   
+                      if(currentUser.id === group.creatorId){
+                       setOwner(true);
+                      }
+                      else{
+                       setOwner(false);
+                      }
+                   }
+               } 
+               catch(error){
+                   console.error(error);
+               }
+           };
+   
+           loadData();
+       }, []);
 
    const handleChange = (e) => {
       setPage(e.target.value);
@@ -36,10 +66,18 @@ function AddTaskPage(){
                </label> 
             {/* home icon and nothing in mind for now */}
 
-            <input type="radio" name="bar" value="assignTask" id="assignTask" className={styles.createAssignment} checked={selectedPage === "assignTask"} onChange={handleChange}/>
-               <label htmlFor="assignTask">Create new task
-                  <FontAwesomeIcon icon={faPlus} />
-               </label>
+            {
+            isOwner && (
+                 <>
+                  <input type="radio" name="bar" value="assignTask" id="assignTask" className={styles.createAssignment} checked={selectedPage === "assignTask"} onChange={handleChange}/>
+                  <label htmlFor="assignTask">Create new task
+                     <FontAwesomeIcon icon={faPlus} />
+                  </label>
+                 </>
+            )
+           }
+
+            
              <input type="radio" name="bar" value="members" id="members" className={styles.homeIcon} checked={selectedPage === "members"} onChange={handleChange}/>
                <label htmlFor="members">Members
                   <FontAwesomeIcon icon={faCircleUser} />

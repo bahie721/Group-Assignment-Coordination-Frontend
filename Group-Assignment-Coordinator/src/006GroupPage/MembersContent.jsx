@@ -11,6 +11,7 @@ function MembersContent(){
     const [toggleURL, setToggle] = useState(false);
     const [members, setMembers] = useState([]);
     const [allUsers, setAllUsers] = useState([]);
+    const [isOwner, setOwner] = useState(false);
     
 
     const addIcon = () => {
@@ -24,10 +25,18 @@ function MembersContent(){
                 const { response: userRes, data: users } = await fetchUsers();
 
                 if(groupRes.ok && userRes.ok){
+                    const currentUser = JSON.parse(localStorage.getItem("currentUser"));
 
                     const currentGroup = JSON.parse(localStorage.getItem("currentGroup"));
 
                    const group = groups.find(g => g.id === currentGroup.id);
+
+                   if(currentUser.id === group.creatorId){
+                    setOwner(true);
+                   }
+                   else{
+                    setOwner(false);
+                   }
 
                     if(group){
                         setMembers(group.members || []);
@@ -55,10 +64,14 @@ function MembersContent(){
                     return <MemberCard key={id} user={user}/>
                 })}
             </div>
-            <div className={styles.urlbox}>
+           {
+            isOwner && (
+                 <div className={styles.urlbox}>
                 <FontAwesomeIcon icon={faPlus} className={styles.addMember} onClick={addIcon}/>
                 { toggleURL && <URLPage className={styles.urlbox}/> }
             </div>
+            )
+           }
         </>
     );
 }
