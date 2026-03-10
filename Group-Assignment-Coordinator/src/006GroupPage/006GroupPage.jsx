@@ -1,10 +1,11 @@
 import styles from './006GroupPage.module.css'
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faCircleUser, faBars, faHouse, faPlus } from "@fortawesome/free-solid-svg-icons";
+import { faCircleUser, faHouse, faPlus } from "@fortawesome/free-solid-svg-icons";
 import React, { useState } from 'react'
 import HomeContent from './HomeContent.jsx'
 import MembersContent from './MembersContent.jsx'
 import CreateContent from './CreateContent.jsx'
+import Header from '../000Header/000Header.jsx'
 
 function GroupPage(){
 
@@ -18,18 +19,7 @@ function GroupPage(){
 
     return(
         <>
-            <header className={styles.topContainer}>
-                           <button className={styles.profile}>Profile
-                              <FontAwesomeIcon icon={faCircleUser} />
-                           </button>
-                           <div className={styles.title}>
-                              Group Assignment Coordination
-                           </div>
-                           <button className={styles.setting}>
-                              <FontAwesomeIcon icon={faBars} />
-                              {/* drop down menu search and sort */}
-                           </button>
-            </header>
+            <Header/>
 
             <nav className={styles.topNav}>
                            <input type="radio" name="bar" value="home" id="home" className={styles.homeIcon} checked={selectedPage === "home"} onChange={handleChange}/>

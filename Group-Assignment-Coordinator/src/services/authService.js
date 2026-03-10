@@ -244,3 +244,79 @@ export const editProfile = async (userId, userInfo) => {
 
   return { response, data };
 };
+
+export const updateTask = async (taskId, updatedTask) => {
+  if (!taskId) {
+    throw new Error("Task ID is required");
+  }
+
+  const response = await fetch(`${BASE_URL}/tasks/${taskId}`, {
+    method: "PATCH",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify(updatedTask),
+  });
+
+  let data = {};
+  try{
+    data = await response.json();
+  }
+  catch{
+    data = {};
+  }
+
+  if (!response.ok) {
+   console.warn("Task update failed", data);
+  }
+
+  return { response, data };
+};
+
+export const deleteGroup = async (groupId) => {
+const response = await fetch(`${BASE_URL}/groups/${groupId}`, {
+  method: "DELETE"
+});
+let data = {};
+try{
+  data = await response.json();
+}
+catch{
+  data = {};
+}
+
+return { response, data };
+};
+
+
+
+export const deleteAssignment = async (assignmentsId) => {
+const response = await fetch(`${BASE_URL}/assignments/${assignmentsId}`, {
+  method: "DELETE"
+});
+let data = {};
+try{
+  data = await response.json();
+}
+catch{
+  data = {};
+}
+
+return { response, data };
+};
+
+
+export const deleteTask = async (taskId) => {
+const response = await fetch(`${BASE_URL}/tasks/${taskId}`, {
+  method: "DELETE"
+});
+let data = {};
+try{
+  data = await response.json();
+}
+catch{
+  data = {};
+}
+
+return { response, data };
+};

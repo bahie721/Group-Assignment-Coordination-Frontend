@@ -1,8 +1,11 @@
 import styles from './007ProfileEdit.module.css'
 import { fetchUsers, editProfile } from '../services/authService'
 import React, { useEffect, useState } from 'react'
+import { useNavigate } from 'react-router-dom'
 
-function ProfileEdit({ setPage }){
+function ProfileEdit(){
+
+    const navigate = useNavigate();
 
     const [user, setUser] = useState(null);
     const [confirmPass, setConfirm] = useState("");
@@ -64,7 +67,7 @@ function ProfileEdit({ setPage }){
 
             if(response.ok){
                 alert("Profile information changed successfully!");
-                 setPage("home");
+                navigate("/home");
             }
             else{
                 alert(data.message || "Please try again!");

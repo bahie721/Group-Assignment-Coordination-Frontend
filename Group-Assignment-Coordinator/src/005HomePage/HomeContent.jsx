@@ -1,20 +1,15 @@
 import GroupCard from './GroupCard.jsx'
 import React, { useState, useEffect } from 'react'
-import { fetchGroups } from '../services/authService'
+import { fetchGroups, deleteGroup } from '../services/authService'
 import styles from './HomeContent.module.css'
 import { useNavigate  } from 'react-router-dom'
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faTrash } from "@fortawesome/free-solid-svg-icons";
 
 
 function HomeContent(){
 
     const navigate = useNavigate();
-
-     const handleClick = (group) => {
-           localStorage.setItem("currentGroup", JSON.stringify({
-                    id: group.id
-                }));
-        navigate("/group");
-    }
 
     const [groups, setGroups] = useState([]);
     // const [loading, setLoading] = useState(false);
@@ -43,15 +38,45 @@ function HomeContent(){
             loadGroups();
         }, []);
 
+        const handleClick = (group) => {
+           localStorage.setItem("currentGroup", JSON.stringify({
+                    id: group.id
+                }));
+        navigate("/group");
+    }
+
+        const handleDelete = async (groupId) => {
+            try{
+                const { response, data } = await deleteGroup(groupId);
+                if(response.ok){
+                    alert("Group deleted successfully!");
+                    setGroups(prev => prev.filter(group => group.id !== groupId));
+                }
+                else{
+                    alert(data.message || "Failed to delete group");
+                }
+            }
+            catch(error){
+                alert(error.message);
+            }
+        };
+
     return(
         <>
             <div className={styles.container}>
                 {groups.length === 0 ? 
                     (<h2>No groups yet</h2>) : 
                     (groups.map((group) => (
-                        <div key={group.id} onClick={() => handleClick(group)}>
-                            <GroupCard title={group.groupName} description={group.groupDescription}/>
-                        </div>
+                        <>
+                            <div key={group.id}>
+                            <div onClick={() => handleClick(group)}>
+                                <GroupCard title={group.groupName} description={group.groupDescription}/>
+                            </div>
+                            <div className={styles.trash} onClick={() => handleDelete(group.id)}>
+                                <FontAwesomeIcon icon={faTrash} />
+                            </div>
+                            </div>
+                        </>
                     )))}
             </div>
         </>
@@ -59,3 +84,10 @@ function HomeContent(){
 }
 
 export default HomeContent
+
+
+
+
+
+
+

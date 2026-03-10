@@ -1,11 +1,12 @@
 import styles from './012AddTaskPage.module.css'
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faCircleUser, faBars, faHouse, faPlus } from "@fortawesome/free-solid-svg-icons";
+import { faCircleUser, faHouse, faPlus } from "@fortawesome/free-solid-svg-icons";
 import MembersPage from '../006GroupPage/MembersContent.jsx'
 import React, { useState, useEffect } from 'react'
 import Home from './HomeContent.jsx'
 import AssignTask from './CreateTask.jsx'
-import { fetchGroups } from '../services/authService.js';
+import { fetchGroups } from '../services/authService.js'
+import Header from '../000Header/000Header.jsx'
 
 function AddTaskPage(){
 
@@ -46,18 +47,7 @@ function AddTaskPage(){
 
    return (
       <>
-          <header className={styles.topContainer}>
-               <button className={styles.profile}>Profile
-                  <FontAwesomeIcon icon={faCircleUser} />
-               </button>
-               <div className={styles.title}>
-                  Group Assignment Coordination
-               </div>
-               <button className={styles.setting}>
-                  <FontAwesomeIcon icon={faBars} />
-                  {/* drop down menu search and sort */}
-               </button>
-         </header>
+          <Header/>
          
          <nav className={styles.topNav}>
             <input type="radio" name="bar" value="home" id="home" className={styles.homeIcon} checked={selectedPage === "home"} onChange={handleChange}/>

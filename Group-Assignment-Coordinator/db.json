@@ -15,6 +15,30 @@
       "password": "111111",
       "username": "rehwel",
       "id": "rehwel1773040632165"
+    },
+    {
+      "firstName": "ber",
+      "lastName": "fik",
+      "email": "b@f",
+      "password": "bbbbbb",
+      "username": "bekfik",
+      "id": "bekfik1773144104412"
+    },
+    {
+      "firstName": "bes",
+      "lastName": "dej",
+      "email": "b@d",
+      "password": "bbbbbb",
+      "username": "besdej",
+      "id": "besdej1773148666840"
+    },
+    {
+      "firstName": "bem",
+      "lastName": "asegd",
+      "email": "b@a",
+      "password": "bbbbbb",
+      "username": "bemase",
+      "id": "bemase1773156536064"
     }
   ],
   "groups": [
@@ -26,7 +50,31 @@
       "id": "bahhag1773040564452",
       "members": [
         "bahhag1773040525929",
-        "rehwel1773040632165"
+        "rehwel1773040632165",
+        "besdej1773148666840"
+      ]
+    },
+    {
+      "groupName": "bek g 1",
+      "groupDescription": "",
+      "creator": "bekfik",
+      "creatorId": "bekfik1773144104412",
+      "id": "bekfik1773144115782",
+      "members": [
+        "bekfik1773144104412",
+        "bahhag1773040525929",
+        "rehwel1773040632165",
+        "bemase1773156536064"
+      ]
+    },
+    {
+      "groupName": "bes g 1",
+      "groupDescription": "",
+      "creator": "besdej",
+      "creatorId": "besdej1773148666840",
+      "id": "besdej1773148794934",
+      "members": [
+        "besdej1773148666840"
       ]
     }
   ],
@@ -46,6 +94,46 @@
       "creatorId": "rehwel1773040632165",
       "parentGroup": "bahhag1773040564452",
       "id": "bahhag17730405644521773040665580"
+    },
+    {
+      "assignmentName": "bek g 1 a 1",
+      "assignmentDescription": "",
+      "creator": "bekfik",
+      "creatorId": "bekfik1773144104412",
+      "parentGroup": "bekfik1773144115782",
+      "id": "bekfik17731441157821773144140899"
+    },
+    {
+      "assignmentName": "bek g 1  a 2",
+      "assignmentDescription": "",
+      "creator": "bekfik",
+      "creatorId": "bekfik1773144104412",
+      "parentGroup": "bekfik1773144115782",
+      "id": "bekfik17731441157821773144154734"
+    },
+    {
+      "assignmentName": "bes g 1 a 1",
+      "assignmentDescription": "",
+      "creator": "besdej",
+      "creatorId": "besdej1773148666840",
+      "parentGroup": "besdej1773148794934",
+      "id": "besdej17731487949341773148808865"
+    },
+    {
+      "assignmentName": "bnbnn",
+      "assignmentDescription": "",
+      "creator": "bekfik",
+      "creatorId": "bekfik1773144104412",
+      "parentGroup": "bekfik1773175672557",
+      "id": "bekfik17731756725571773175683637"
+    },
+    {
+      "assignmentName": "bbbb",
+      "assignmentDescription": "",
+      "creator": "bekfik",
+      "creatorId": "bekfik1773144104412",
+      "parentGroup": "bekfik1773175746326",
+      "id": "bekfik17731757463261773175754251"
     }
   ],
   "tasks": [
@@ -55,7 +143,53 @@
       "responsibleMember": "bahhag1773040525929",
       "deadLine": "2026-03-12",
       "parentAssignment": "bahhag17730405644521773040577632",
+      "state": "YET",
       "id": "bahhag177304056445217730405776321773040706104"
+    },
+    {
+      "taskName": "intro",
+      "taskDescription": "",
+      "responsibleMember": "bahhag1773040525929",
+      "deadLine": "2026-03-12",
+      "parentAssignment": "bekfik17731441157821773144140899",
+      "state": "YET",
+      "id": "bekfik177314411578217731441408991773144280443"
+    },
+    {
+      "taskName": "details",
+      "taskDescription": "",
+      "responsibleMember": "rehwel1773040632165",
+      "deadLine": "2026-03-16",
+      "parentAssignment": "bekfik17731441157821773144140899",
+      "state": "DONE",
+      "id": "bekfik177314411578217731441408991773144299882"
+    },
+    {
+      "taskName": "summary",
+      "taskDescription": "",
+      "responsibleMember": "bekfik1773144104412",
+      "deadLine": "2026-03-19",
+      "parentAssignment": "bekfik17731441157821773144140899",
+      "state": "DONE",
+      "id": "bekfik177314411578217731441408991773144317989"
+    },
+    {
+      "taskName": "task 1 by a z",
+      "taskDescription": "",
+      "responsibleMember": "bahhag1773040525929",
+      "deadLine": "2026-03-17",
+      "parentAssignment": "bekfik17731441157821773144140899",
+      "state": "YET",
+      "id": "bekfik177314411578217731441408991773154215632"
+    },
+    {
+      "taskName": "second task",
+      "taskDescription": "",
+      "responsibleMember": "bekfik1773144104412",
+      "deadLine": "2026-03-12",
+      "parentAssignment": "bekfik17731441157821773144140899",
+      "state": "DONE",
+      "id": "bekfik177314411578217731441408991773154294548"
     }
   ]
 }

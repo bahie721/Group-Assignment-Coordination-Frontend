@@ -5,12 +5,15 @@ import React, { useState, useEffect } from 'react'
 function CreateTask({ setPage }){
 
     const [users, setUsers] = useState([]);
+    const possibleState = ["YET", "PENDING", "REQUESTED" ,"EXPIRED", "DONE"];
     const [taskDetail, setDetail] = useState({
         taskName:"",
         taskDescription:"",
         responsibleMember:"",
+        startDate: "",
         deadLine:"",
         parentAssignment:"",
+        state:"",
         id:"",
     });
 
@@ -49,6 +52,11 @@ function CreateTask({ setPage }){
     const createTask = async (e) => {
         e.preventDefault();
 
+        if(taskDetail.startDate === taskDetail.deadLine){
+            alert("Start date and deadline can not be the same date");
+            return;
+        }
+
         const currentAssignment = JSON.parse(localStorage.getItem("currentAssignment"));
         const newTask = {
             ...taskDetail,
@@ -76,13 +84,37 @@ function CreateTask({ setPage }){
         <>
             <form onSubmit={createTask} className={styles.formContainer}>
                 <h1>Create task page</h1>
-                <input type="text" name="taskName" placeholder="Enter the task name" value={taskDetail.taskName} onChange={handleChange} required/>
-                <textarea name="taskDescription" placeholder="Enter the description" value={taskDetail.taskDescription} onChange={handleChange}/>
-                <select name="responsibleMember" value={taskDetail.responsibleMember} onChange={handleChange} required>
+                <div className={styles.taskName}>
+                    <label>Task Name: </label>
+                    <input type="text" name="taskName" placeholder="Enter the task name" value={taskDetail.taskName} onChange={handleChange} required/>
+                </div>
+                <div className={styles.taskName}>
+                    <label>Description: </label>
+                    <textarea name="taskDescription" placeholder="Enter the description" value={taskDetail.taskDescription} onChange={handleChange}/>
+                </div>
+                <div className={styles.taskName}>
+                    <label>Responsible member : </label>
+                    <select name="responsibleMember" value={taskDetail.responsibleMember} onChange={handleChange} required>
                     <option value="">Select member</option>
                     {users.map(u => (<option key={u.id} value={u.id}>{u.firstName} {u.lastName}</option>))}
                 </select>
-                <input type="date" name="deadLine" value={taskDetail.deadLine} onChange={handleChange} required/>
+                </div>
+                <div className={styles.taskName}>
+                    <label>Progress level/state: </label>
+                    <select name="state" value={taskDetail.state} onChange={handleChange} required>
+                    <option value="">Select state</option>
+                    {possibleState.map(s => (<option key={s} value={s}>{s}</option>))}
+                </select>
+                </div>
+                <div className={styles.taskName}>
+                    <label>Start date: </label>
+                   <input type="date" name="startDate" value={taskDetail.startDate} min={new Date().toISOString().split("T")[0]} onChange={handleChange} required/>
+                </div>
+                <div className={styles.taskName}>
+                    <label>Deadline: </label>
+                   <input type="date" name="deadLine" value={taskDetail.deadLine} onChange={handleChange} required/>
+                </div>
+                
 
                 <button type="submit">Create task</button>
             </form>

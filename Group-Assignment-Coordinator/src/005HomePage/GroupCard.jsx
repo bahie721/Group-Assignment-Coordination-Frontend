@@ -1,6 +1,14 @@
 import styles from './GroupCard.module.css'
+// import { deleteGroup } from '../services/authService'
+// import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+// import { faTrash } from "@fortawesome/free-solid-svg-icons";
+
 
 function GroupCard({ title, description }){
+
+
+    
+
 
     return (
         <>
@@ -13,9 +21,11 @@ function GroupCard({ title, description }){
                         {description}
                     </pre>
                 </div>
+                
             </div>
         </>
     );
 }
 
 export default GroupCard
+

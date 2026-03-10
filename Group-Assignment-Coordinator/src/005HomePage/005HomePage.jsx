@@ -2,11 +2,12 @@ import styles from './005HomePage.module.css'
 import React, { useState } from 'react'
 // import { Link } from 'react-router-dom'
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faCircleUser, faBars, faHouse, faPlus } from "@fortawesome/free-solid-svg-icons";
+import { faHouse, faPlus } from "@fortawesome/free-solid-svg-icons";
 import HomeContent from './HomeContent.jsx'
 import JoinContent from './JoinContent.jsx'
 import CreateContent from './CreateContent.jsx'
-import ProfileEdit from '../007ProfileEdit/007ProfileEdit.jsx'
+import Header from '../000Header/000Header.jsx'
+
 
 
 function HomePage(){
@@ -19,21 +20,7 @@ function HomePage(){
 
      return(
         <>
-            <header className={styles.topContainer}>
-               <input type="radio" name="bar" value="profileEdit" id="profileEdit" className={styles.profileEdit} checked={selectedPage === "profileEdit"} onChange={handleChange}/>
-               <label htmlFor="profileEdit">
-                     <FontAwesomeIcon icon={faCircleUser} />
-                  </label>
-
-               <div className={styles.title}>
-                  Group Assignment Coordination
-               </div>
-               <button className={styles.setting}>
-                  <FontAwesomeIcon icon={faBars} />
-                  {/* drop down menu search and sort */}
-               </button>
-            </header>
-
+            <Header/>
             <nav className={styles.topNav}>
                <input type="radio" name="bar" value="home" id="home" className={styles.homeIcon} checked={selectedPage === "home"} onChange={handleChange}/>
                   <label htmlFor="home"> Home
@@ -59,7 +46,6 @@ function HomePage(){
                   {selectedPage === "home" && <HomeContent/>}
                   {selectedPage === "join" && <JoinContent setPage={setPage}/>}
                   {selectedPage === "create" && <CreateContent setPage={setPage}/>}
-                  {selectedPage === "profileEdit" && <ProfileEdit setPage={setPage}/>}
                </div>
             </main>
         </>

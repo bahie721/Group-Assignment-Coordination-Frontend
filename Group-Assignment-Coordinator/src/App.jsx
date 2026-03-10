@@ -1,4 +1,5 @@
 import { Routes, Route } from 'react-router-dom'
+import Header from './000Header/000Header.jsx'
 import LandingPage from './001LandingPage/001LandingPage.jsx'
 import LoginPage from './002LoginPage/002LoginPage.jsx'
 import RegisterPage from './003RegisterPage/003RegisterPage.jsx'
@@ -20,6 +21,7 @@ function App() {
     <>
       <Routes>
         <Route path="/" element={<LandingPage/>}/>
+        <Route path="/" element={<Header/>}/>
         <Route path="/login" element={<LoginPage/>}/>
         <Route path="/register" element={<RegisterPage/>}/>
         <Route path="/confirm" element={<ConfirmationPage/>}/>
@@ -33,6 +35,7 @@ function App() {
         <Route path="/addTask" element={<AddTaskPage/>}/>
         <Route path="/createjoin" element={<CreateJoin/>}/>
         <Route path="/taskDetail" element={<TaskDetail/>}/>
+        
       </Routes>
     </>
   );
