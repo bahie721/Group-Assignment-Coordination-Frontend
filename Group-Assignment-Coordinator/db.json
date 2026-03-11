@@ -39,6 +39,14 @@
       "password": "bbbbbb",
       "username": "bemase",
       "id": "bemase1773156536064"
+    },
+    {
+      "firstName": "ast",
+      "lastName": "ams",
+      "email": "a@a",
+      "password": "aaaaaa",
+      "username": "astams",
+      "id": "astams1773226545456"
     }
   ],
   "groups": [
@@ -51,7 +59,8 @@
       "members": [
         "bahhag1773040525929",
         "rehwel1773040632165",
-        "besdej1773148666840"
+        "besdej1773148666840",
+        "astams1773226545456"
       ]
     },
     {
@@ -75,6 +84,17 @@
       "id": "besdej1773148794934",
       "members": [
         "besdej1773148666840"
+      ]
+    },
+    {
+      "groupName": "astaws grpp",
+      "groupDescription": "",
+      "creator": "bekfik",
+      "creatorId": "bekfik1773144104412",
+      "id": "bekfik1773227020627",
+      "members": [
+        "bekfik1773144104412",
+        "astams1773226545456"
       ]
     }
   ],
@@ -134,6 +154,30 @@
       "creatorId": "bekfik1773144104412",
       "parentGroup": "bekfik1773175746326",
       "id": "bekfik17731757463261773175754251"
+    },
+    {
+      "assignmentName": "data communication",
+      "assignmentDescription": "this is an optional input",
+      "creator": "bekfik",
+      "creatorId": "bekfik1773144104412",
+      "parentGroup": "bekfik1773144115782",
+      "id": "bekfik17731441157821773226945901"
+    },
+    {
+      "assignmentName": "astaws assignment",
+      "assignmentDescription": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "creator": "astams",
+      "creatorId": "astams1773226545456",
+      "parentGroup": "bekfik1773227020627",
+      "id": "bekfik17732270206271773227320649"
+    },
+    {
+      "assignmentName": "new assignment",
+      "assignmentDescription": "",
+      "creator": "astams",
+      "creatorId": "astams1773226545456",
+      "parentGroup": "bahhag1773040564452",
+      "id": "bahhag17730405644521773234284496"
     }
   ],
   "tasks": [
@@ -143,7 +187,7 @@
       "responsibleMember": "bahhag1773040525929",
       "deadLine": "2026-03-12",
       "parentAssignment": "bahhag17730405644521773040577632",
-      "state": "YET",
+      "state": "DONE",
       "id": "bahhag177304056445217730405776321773040706104"
     },
     {

@@ -5,7 +5,7 @@ import MembersPage from '../006GroupPage/MembersContent.jsx'
 import React, { useState, useEffect } from 'react'
 import Home from './HomeContent.jsx'
 import AssignTask from './CreateTask.jsx'
-import { fetchGroups } from '../services/authService.js'
+import { fetchAssignments } from '../services/authService.js'
 import Header from '../000Header/000Header.jsx'
 
 function AddTaskPage(){
@@ -16,16 +16,33 @@ function AddTaskPage(){
    useEffect(() => {
            const loadData = async () => {
                try {
-                   const { response: groupRes, data: groups } = await fetchGroups();
+                  //  const { response: groupRes, data: groups } = await fetchGroups();
                      
-                   if(groupRes.ok){
+                  //  if(groupRes.ok){
+                  //      const currentUser = JSON.parse(localStorage.getItem("currentUser"));
+
+                  //      const currentGroup = JSON.parse(localStorage.getItem("currentGroup"));
+   
+                  //     const group = groups.find(g => g.id === currentGroup.id);
+   
+                  //     if(currentUser.id === ggg.creatorId){
+                  //      setOwner(true);
+                  //     }
+                  //     else{
+                  //      setOwner(false);
+                  //     }
+                  //  }
+
+                  const { response: assignmentRes, data: assignments } = await fetchAssignments();
+                     
+                   if(assignmentRes.ok){
                        const currentUser = JSON.parse(localStorage.getItem("currentUser"));
 
-                       const currentGroup = JSON.parse(localStorage.getItem("currentGroup"));
+                       const currentAssignment = JSON.parse(localStorage.getItem("currentAssignment"));
    
-                      const group = groups.find(g => g.id === currentGroup.id);
+                      const assignment = assignments.find(g => g.id === currentAssignment.id);
    
-                      if(currentUser.id === group.creatorId){
+                      if(currentUser.id === assignment.creatorId){
                        setOwner(true);
                       }
                       else{

@@ -1,6 +1,6 @@
 import styles from './000Header.module.css'
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faCircleUser, faBars } from "@fortawesome/free-solid-svg-icons"
+import { faCircleUser } from "@fortawesome/free-solid-svg-icons"
 import { useNavigate } from "react-router-dom";
 
 function Header(){
@@ -14,17 +14,17 @@ function Header(){
    return(
       <header className={styles.topContainer}>
 
-         <button className={styles.profileEdit} onClick={goToProfile}>
-            <FontAwesomeIcon icon={faCircleUser} />
-         </button>
-
          <div className={styles.title}>
             Group Assignment Coordination
          </div>
 
-         <button className={styles.setting}>
-            <FontAwesomeIcon icon={faBars} />
+          <button className={styles.profileEdit} onClick={goToProfile}>
+            <FontAwesomeIcon icon={faCircleUser} />
          </button>
+
+         {/* <button className={styles.setting}>
+            <FontAwesomeIcon icon={faBars} />
+         </button> */}
 
       </header>
    );

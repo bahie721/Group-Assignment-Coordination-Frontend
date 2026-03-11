@@ -1,29 +1,7 @@
 import styles from './TaskCard.module.css'
-// import { fetchUsers } from '../services/authService'
-// import React, { useState, useEffect } from 'react'
 
 
-function TaskCard({ passedTask, user }){
-
-    // const [user, setUser] = useState(null);
-
-    // useEffect(() => {
-    //     const loadUser = async () => {
-    //         try{
-    //             const { response, data } = await fetchUsers();
-    //             if(!response.ok) return;
-    //             const responsible = data.find(u => u.id === passedTask.responsibleMember);
-    //             if (responsible){
-    //                 setUser(responsible);
-    //             }
-    //         }
-    //         catch(error){
-    //             alert(error.message);
-    //         }
-    //     }; loadUser();
-    // }, [passedTask]);
-
-    
+function TaskCard({ passedTask, user, leader }){    
 
     return (
         <>
@@ -33,6 +11,7 @@ function TaskCard({ passedTask, user }){
                 <div className={styles.details}>
                     <pre>Description: {passedTask.taskDescription}</pre>
                     <p>Assigned to:{user?.firstName} {user?.lastName}</p>
+                    <p>Assignment leader: {leader?.firstName} {leader?.lastName}</p>
                     <p>DeadLine: {passedTask.deadLine}</p>
                     </div>
             </div>

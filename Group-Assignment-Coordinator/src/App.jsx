@@ -21,7 +21,7 @@ function App() {
     <>
       <Routes>
         <Route path="/" element={<LandingPage/>}/>
-        <Route path="/" element={<Header/>}/>
+        {/* <Route path="/" element={<Header/>}/> */}
         <Route path="/login" element={<LoginPage/>}/>
         <Route path="/register" element={<RegisterPage/>}/>
         <Route path="/confirm" element={<ConfirmationPage/>}/>

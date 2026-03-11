@@ -106,7 +106,7 @@ function HomeContent(){
                             
                                 <div key={task.id}>
                                     <div onClick={() => goToDetail(task)}>
-                                        <TaskCard passedTask={task} user={users.find(u => u.id === task.responsibleMember)}/>
+                                        <TaskCard passedTask={task} user={users.find(u => u.id === task.responsibleMember)} leader={leader}/>
                                     </div>
                                     <div className={styles.trash} onClick={() => handleDelete(task.id)}>
                                         <FontAwesomeIcon icon={faTrash}/>
