@@ -178,6 +178,14 @@
       "creatorId": "astams1773226545456",
       "parentGroup": "bahhag1773040564452",
       "id": "bahhag17730405644521773234284496"
+    },
+    {
+      "assignmentName": "bahi assignment",
+      "assignmentDescription": "",
+      "creator": "bahhag",
+      "creatorId": "bahhag1773040525929",
+      "parentGroup": "bekfik1773144115782",
+      "id": "bekfik17731441157821773237258779"
     }
   ],
   "tasks": [
@@ -234,6 +242,16 @@
       "parentAssignment": "bekfik17731441157821773144140899",
       "state": "DONE",
       "id": "bekfik177314411578217731441408991773154294548"
+    },
+    {
+      "taskName": "n nb",
+      "taskDescription": "",
+      "responsibleMember": "bekfik1773144104412",
+      "startDate": "2026-03-12",
+      "deadLine": "2026-03-25",
+      "parentAssignment": "bekfik17732270206271773227320649",
+      "state": "YET",
+      "id": "bekfik177322702062717732273206491773237685024"
     }
   ]
 }
