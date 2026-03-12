@@ -4,7 +4,7 @@
       "firstName": "bah",
       "lastName": "hag",
       "email": "b@h",
-      "password": "222222",
+      "password": "111111",
       "username": "bahhag",
       "id": "bahhag1773040525929"
     },
@@ -204,7 +204,7 @@
       "responsibleMember": "bahhag1773040525929",
       "deadLine": "2026-03-12",
       "parentAssignment": "bekfik17731441157821773144140899",
-      "state": "YET",
+      "state": "DONE",
       "id": "bekfik177314411578217731441408991773144280443"
     },
     {
@@ -213,7 +213,7 @@
       "responsibleMember": "rehwel1773040632165",
       "deadLine": "2026-03-16",
       "parentAssignment": "bekfik17731441157821773144140899",
-      "state": "DONE",
+      "state": "REQUESTED",
       "id": "bekfik177314411578217731441408991773144299882"
     },
     {
@@ -222,7 +222,7 @@
       "responsibleMember": "bekfik1773144104412",
       "deadLine": "2026-03-19",
       "parentAssignment": "bekfik17731441157821773144140899",
-      "state": "DONE",
+      "state": "REQUESTED",
       "id": "bekfik177314411578217731441408991773144317989"
     },
     {
