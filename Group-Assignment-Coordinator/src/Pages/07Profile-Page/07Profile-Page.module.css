@@ -9,6 +9,11 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
+    background-image: url(../Main-Page2.jpg);
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+    background-attachment: fixed;
 }
 
 .profilePageContainer{
@@ -25,7 +30,7 @@
 
 .profilePageContainer:hover{
     scale: 1.1;
-    box-shadow: 3px 3px 21px rgb(0, 112, 135);
+    box-shadow: 3px 3px 21px rgb(2, 213, 255);
 }
 
 .profilePageFormContainer{

@@ -5,6 +5,11 @@
 .taskDetailBody{
     min-height: 100vh;
     background-color: rgb(219, 219, 219);
+    background-image: url(../Main-Page.jpg);
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+    background-attachment: fixed;
 }
 
 .taskDetailContainer{
@@ -25,6 +30,13 @@
     padding: 1em;
     overflow: hidden;
     scale: 0.9;
+    font-family: 'Courier New', Courier, monospace;
+    /* background-image: url(../Main-Page2.jpg);
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+    background-attachment: fixed;
+    color: aliceblue; */
 }
 
 .taskDetailDetailsContainer:hover{

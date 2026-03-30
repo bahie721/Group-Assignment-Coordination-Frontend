@@ -71,6 +71,14 @@
       "password": "12345678",
       "username": "bekiii",
       "id": "bekiii1773425094605"
+    },
+    {
+      "firstName": "qqqq",
+      "lastName": "aaaaa",
+      "email": "aa@qqq",
+      "password": "111111",
+      "username": "qawsqaws",
+      "id": "qawsqaws1773659202006"
     }
   ],
   "groups": [
@@ -190,6 +198,26 @@
       "members": [
         "bahhag1773040525929"
       ]
+    },
+    {
+      "groupName": "abcd ",
+      "groupDescription": "",
+      "creator": "qawsqaws",
+      "creatorId": "qawsqaws1773659202006",
+      "id": "qawsqaws1773659309884",
+      "members": [
+        "qawsqaws1773659202006"
+      ]
+    },
+    {
+      "groupName": "another one",
+      "groupDescription": "",
+      "creator": "qawsqaws",
+      "creatorId": "qawsqaws1773659202006",
+      "id": "qawsqaws1773659319986",
+      "members": [
+        "qawsqaws1773659202006"
+      ]
     }
   ],
   "assignments": [
@@ -296,6 +324,22 @@
       "creatorId": "bahhag1773040525929",
       "parentGroup": "bahhag1773040564452",
       "id": "bahhag17730405644521773471208477"
+    },
+    {
+      "assignmentName": "new assignment",
+      "assignmentDescription": "",
+      "creator": "qawsqaws",
+      "creatorId": "qawsqaws1773659202006",
+      "parentGroup": "qawsqaws1773659309884",
+      "id": "qawsqaws17736593098841773659464838"
+    },
+    {
+      "assignmentName": "this is new assignmt",
+      "assignmentDescription": "asignment description is here\n",
+      "creator": "qawsqaws",
+      "creatorId": "qawsqaws1773659202006",
+      "parentGroup": "qawsqaws1773659309884",
+      "id": "qawsqaws17736593098841773659492160"
     }
   ],
   "tasks": [
@@ -363,6 +407,16 @@
       "parentAssignment": "bekfik17732270206271773227320649",
       "state": "YET",
       "id": "bekfik177322702062717732273206491773237685024"
+    },
+    {
+      "taskName": "bvcb",
+      "taskDescription": "hgdyhcfh",
+      "responsibleMember": "qawsqaws1773659202006",
+      "startDate": "2026-03-17",
+      "deadLine": "2026-03-18",
+      "parentAssignment": "qawsqaws17736593098841773659464838",
+      "state": "YET",
+      "id": "qawsqaws177365930988417736594648381773659670738"
     }
   ]
 }
